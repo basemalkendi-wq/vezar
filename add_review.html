@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add your review</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-left"></i> </div>
+        <div class="title">حقيبة كتف نسائية</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content review-form-container">
+        
+        <h1 class="review-page-title">Add your review</h1>
+
+        <form class="review-form">
+            
+            <p class="review-prompt">What's your rating for the product?</p>
+
+            <div class="rating-input-stars" id="rating-input-stars">
+                <i class="far fa-star rating-star" data-rating="1"></i>
+                <i class="far fa-star rating-star" data-rating="2"></i>
+                <i class="far fa-star rating-star" data-rating="3"></i>
+                <i class="far fa-star rating-star" data-rating="4"></i>
+                <i class="far fa-star rating-star" data-rating="5"></i>
+            </div>
+            <input type="hidden" id="selected-rating" name="rating" value="0">
+
+
+            <textarea class="review-textarea" placeholder="Write your review here"></textarea>
+
+            <input type="file" id="file-upload" name="photos" accept="image/*" multiple style="display: none;">
+            <button type="button" class="add-photos-btn" onclick="document.getElementById('file-upload').click()">
+                <i class="fas fa-camera"></i> Add photos (optional)
+            </button>
+
+
+            <button type="submit" class="submit-review-btn">
+                Submit Review
+            </button>
+        </form>
+        
+    </main>
+
+    <script src="add_review_script.js"></script>
+</body>
+</html>

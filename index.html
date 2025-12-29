@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeZar - الصفحة الرئيسية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        // التحقق مما إذا كان المستخدم مسجل الدخول (بافتراض مفتاح في localStorage)
+        if (localStorage.getItem('isAuthenticated') !== 'true') {
+            // التوجيه إلى صفحة تسجيل الدخول إذا لم يكن مسجلاً
+            window.location.replace('login.html');
+        }
+    </script>
+</head>
+<body>
+
+    <div id="toast-notification" class="toast-notification">
+        Logged in successfully!
+    </div>
+    
+    <script src="script.js"></script> 
+
+    <div id="sidebar" class="sidebar">
+        
+        <div class="user-profile-section">
+            <i class="fas fa-user-circle profile-icon"></i>
+            <p class="user-name">المستخدم التجريبي</p>
+            <p class="user-email">user@example.com</p>
+        </div>
+
+        <ul class="nav-list">
+            <li class="nav-item-sidebar active-sidebar" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i> الصفحة الرئيسية
+            </li>
+            <li class="nav-item-sidebar" onclick="window.location.href='categories.html'">
+                <i class="fas fa-th-large"></i> الفئات
+            </li>
+            <li class="nav-item-sidebar" onclick="window.location.href='my_orders.html'">
+                <i class="fas fa-clipboard-list"></i> طلباتي
+            </li>
+            <li class="nav-item-sidebar" onclick="window.location.href='my_account.html'">
+                <i class="fas fa-user-cog"></i> حسابي
+            </li>
+        </ul>
+
+        <hr class="separator">
+
+        <ul class="nav-list">
+            <li class="nav-item-sidebar" onclick="window.location.href='settings.html'">
+                <i class="fas fa-cog"></i> الإعدادات
+            </li>
+            <li class="nav-item-sidebar" onclick="window.location.href='about_us.html'">
+                <i class="fas fa-info-circle"></i> عن VEZAR
+            </li>
+            <li class="nav-item-sidebar" onclick="window.location.href='contact_us.html'">
+                <i class="fas fa-headset"></i> اتصل بنا
+            </li>
+        </ul>
+        
+    </div>
+    
+    <div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+    <header class="top-nav">
+        <div class="menu-icon" onclick="openSidebar()"><i class="fas fa-bars"></i></div>
+        <div class="logo">VeZar</div>
+        <div class="icons">
+            <div class="search-icon" onclick="openSearchModal()"><i class="fas fa-search"></i></div>
+            <div class="wishlist-icon" onclick="window.location.href='favorites.html'">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge">6</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <section class="hero-slider-container">
+            <div class="hero-slider" id="hero-slider">
+                
+                <div class="slider-item" data-background="placeholder-exclusive-offers.jpg">
+                    <div class="banner-content">
+                        <h1 class="season-sale">Exclusive Offers</h1>
+                        <p class="discount-text">Only for app users</p>
+                    </div>
+                </div>
+
+                <div class="slider-item" data-background="placeholder-new-collection.jpg">
+                    <div class="banner-content">
+                        <h1 class="season-sale">New Collection</h1>
+                        <p class="discount-text">Discover our latest fashion arrivals</p>
+                    </div>
+                </div>
+
+                <div class="slider-item active" data-background="placeholder-seasons-sale.jpg">
+                    <div class="banner-content">
+                        <h1 class="season-sale">Season's Sale</h1>
+                        <p class="discount-text">Discounts up to 50% on selected products</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pagination-dots" id="pagination-dots">
+            </div>
+        </section>
+
+        <section class="main-categories">
+            <h2>Main Categories</h2>
+            <div class="categories-list">
+                
+                <div class="category-item">
+                    <div class="category-circle all"></div>
+                    <span class="category-name">All</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle men">
+
+
+[Image of a man in a black suit]
+
+</div>
+                    <span class="category-name">Men</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle women"></div>
+                    <span class="category-name">Women</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle electronics">
+
+
+[Image of electronics components]
+
+</div>
+                    <span class="category-name">Electronics</span>
+                </div>
+
+                <div class="category-item">
+                    <div class="category-circle shoes"></div>
+                    <span class="category-name">Shoes</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle home"></div>
+                    <span class="category-name">Home</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle lingerie"></div>
+                    <span class="category-name">Lingerie & Sleep</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle kids"></div>
+                    <span class="category-name">Kids</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle jewelry"></div>
+                    <span class="category-name">Jewelrry & Accs</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle office"></div>
+                    <span class="category-name">Office & School Supplies</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle curve"></div>
+                    <span class="category-name">Curve (Plus Size)</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle beauty"></div>
+                    <span class="category-name">Beauty & Health</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle bags"></div>
+                    <span class="category-name">Bages & Luggage</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle toys"></div>
+                    <span class="category-name">Toys</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle appliances"></div>
+                    <span class="category-name">Appliances</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle pets"></div>
+                    <span class="category-name">Pet Supplies</span>
+                </div>
+                <div class="category-item">
+                    <div class="category-circle seasonal"></div>
+                    <span class="category-name">Category Seasonal</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="discover-more">
+            <h2>اكتشف المزيد</h2>
+            <div class="more-grid">
+                <div class="grid-item best-sellers" onclick="window.location.href='bestsellers_page.html'">
+                    <p>الأكثر مبيعاً</p>
+                </div>
+                <div class="grid-item new-arrivals" onclick="window.location.href='new_arrivals_page.html'">
+                    <p>جديدنا</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="new-arrivals-products">
+            <h2>محتوى رائج</h2>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="window.location.href='product_details.html?id=dress_evening_featured_1'">
+                    <div class="card-image evening-gown">
+                        <i class="far fa-heart favorite-icon" onclick="toggleFavorite(this)"></i>
+                        <div class="notification-overlay">
+                            <i class="fas fa-exclamation-circle notification-icon"></i>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">فستان سهرة</p>
+                        <p class="product-price">63000.00 ريال</p>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="window.location.href='product_details.html?id=shirt_men_featured_2'">
+                    <div class="card-image men-shirt">
+                        <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                        <div class="notification-overlay">
+                            <i class="fas fa-exclamation-circle notification-icon"></i>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">قميص رجالي صيفي</p>
+                        <p class="product-price">35000.00 ريال</p>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="window.location.href='product_details.html?id=shoe_colorful_featured_3'">
+                    <div class="card-image colorful-shoe"></div>
+                    <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                </div>
+
+                <div class="product-card" onclick="window.location.href='product_details.html?id=sweater_kids_featured_4'">
+                    <div class="card-image blue-sweater">
+
+</div>
+                    <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                </div>
+
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item active" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+    
+    <div id="search-modal" class="search-options-modal" onclick="closeSearchModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-title">خيارات البحث</div>
+            <div class="search-option-item">
+                <i class="fas fa-search"></i>
+                <span>البحث بالنص</span>
+            </div>
+            <div class="search-option-item">
+                <i class="fas fa-camera"></i>
+                <span>البحث بالصور</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

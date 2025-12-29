@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="account-top-nav">
+        <div class="title">My Account</div>
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+        
+        <div class="user-card">
+            <i class="fas fa-user-circle profile-icon-lg"></i>
+            <div class="user-info">
+                <p class="welcome-text">Welcome Back</p>
+                <p class="arabic-name">المستخدم التجريبي</p>
+            </div>
+        </div>
+
+        <ul class="account-options-list">
+            <li class="option-item">
+                <div class="option-icon-text">
+                    <i class="fas fa-file-invoice"></i>
+                    <div>
+                        <p class="option-title">My Orders</p>
+                        <p class="option-description">Track your current and past orders</p>
+                    </div>
+                </div>
+                <i class="fas fa-angle-right arrow-icon"></i>
+            </li>
+            
+            <li class="option-item">
+                <div class="option-icon-text">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <p class="option-title">Wishlist</p>
+                        <p class="option-description">Products you liked</p>
+                    </div>
+                </div>
+                <i class="fas fa-angle-right arrow-icon"></i>
+            </li>
+
+            <li class="option-item">
+                <div class="option-icon-text">
+                    <i class="fas fa-shopping-cart"></i>
+                    <div>
+                        <p class="option-title">Cart</p>
+                        <p class="option-description">View products in your shopping cart</p>
+                    </div>
+                </div>
+                <i class="fas fa-angle-right arrow-icon"></i>
+            </li>
+
+            <li class="option-item">
+                <div class="option-icon-text">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <p class="option-title">Address Book</p>
+                        <p class="option-description">Manage shipping and billing addresses</p>
+                    </div>
+                </div>
+                <i class="fas fa-angle-right arrow-icon"></i>
+            </li>
+
+            <li class="option-item settings-item">
+                <div class="option-icon-text">
+                    <i class="fas fa-cog"></i>
+                    <div>
+                        <p class="option-title">Settings</p>
+                        <p class="option-description">Manage account, theme, and language</p>
+                    </div>
+                </div>
+                <i class="fas fa-angle-right arrow-icon"></i>
+            </li>
+        </ul>
+        
+        <hr class="account-separator">
+
+        <section class="recently-viewed">
+            <h2>Recently Viewed</h2>
+            
+            <div class="viewed-items-list" id="viewed-items-list">
+                <div class="empty-viewed-message">
+                    <p>هنا ستظهر جميع المنتجات التي شاهدتها مؤخراً لتسهيل العودة إليها.</p>
+                </div>
+                
+                </div>
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+    <div class="nav-item" onclick="window.location.href='index.html'">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </div>
+<div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+        <span>Categories</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='seasonal.html'">
+        <i class="fas fa-star"></i>
+        <span>Seasonal</span>
+    </div>
+    <div class="nav-item" onclick="window.location.href='cart.html'">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+    </div>
+    <div class="nav-item active">
+        <i class="fas fa-user-circle"></i>
+        <span>My Account</span>
+    </div>
+
+    
+</footer>
+
+</body>
+</html>

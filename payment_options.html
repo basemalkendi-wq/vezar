@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختر طريقة الدفع</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">اختر طريقة الدفع</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 80px; padding-bottom: 120px;">
+        
+        <section class="payment-options-list">
+            
+            <div class="payment-option-card active" data-method="card" onclick="selectPaymentMethod(this)">
+                <div class="icon-and-details">
+                    <i class="fas fa-credit-card payment-icon"></i>
+                    <div class="details">
+                        <p class="method-title">بطاقة ائتمان/خصم</p>
+                        <p class="method-subtitle">استخدم Visa, Mastercard</p>
+                    </div>
+                </div>
+                <div class="radio-button payment-radio active"></div>
+            </div>
+
+            <div class="payment-option-card" data-method="kuraimi" onclick="selectPaymentMethod(this)">
+                <div class="icon-and-details">
+                    <i class="fas fa-university payment-icon"></i>
+                    <div class="details">
+                        <p class="method-title">كريمي إكسبريس</p>
+                        <p class="method-subtitle">الدفع عبر حساب بنك الكريمي</p>
+                    </div>
+                </div>
+                <div class="radio-button payment-radio"></div>
+            </div>
+            
+            <div class="payment-option-card" data-method="onecash" onclick="selectPaymentMethod(this)">
+                <div class="icon-and-details">
+                    <i class="fas fa-wallet payment-icon"></i>
+                    <div class="details">
+                        <p class="method-title">ون كاش</p>
+                        <p class="method-subtitle">الدفع عبر محفظة ون كاش</p>
+                    </div>
+                </div>
+                <div class="radio-button payment-radio"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="payment-confirm-toolbar">
+        <button class="confirm-payment-btn">
+            تأكيد طريقة الدفع
+        </button>
+    </div>
+
+    <footer class="bottom-nav">
+        </footer>
+
+    <script>
+        // دالة تحديد طريقة الدفع
+        function selectPaymentMethod(clickedCard) {
+            // 1. إزالة التحديد من جميع البطاقات
+            document.querySelectorAll('.payment-option-card').forEach(card => {
+                card.classList.remove('active');
+                card.querySelector('.payment-radio').classList.remove('active');
+            });
+
+            // 2. إضافة التحديد للبطاقة التي تم النقر عليها
+            clickedCard.classList.add('active');
+            clickedCard.querySelector('.payment-radio').classList.add('active');
+        }
+    </script>
+</body>
+</html>

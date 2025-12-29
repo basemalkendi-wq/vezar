@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جديدنا</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">جديدنا</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 80px;">
+        
+        <section class="new-arrivals-products-page">
+            <div class="products-grid">
+                
+                <div class="product-card" data-id="bag-1" onclick="window.location.href='product_details.html?id=new_bag_pink_1'">
+                    <div class="card-image bag-pink">
+                        <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">حقيبة كتف نسائية</p>
+                        <p class="product-price">39200.00 ريال</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="shirt-2" onclick="window.location.href='product_details.html?id=new_shirt_summer_2'">
+                    <div class="card-image shirt-black">
+                        <i class="far fa-heart favorite-icon" onclick="toggleFavorite(this)"></i>
+                        <div class="notification-overlay">
+                            <i class="fas fa-exclamation-circle notification-icon"></i>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">قميص رجالي صيفي</p>
+                        <p class="product-price">21000.00 ريال</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="sunglasses-3" onclick="window.location.href='product_details.html?id=new_sunglasses_3'">
+                    <div class="card-image sunglass-black">
+                        <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                        <div class="notification-overlay">
+                            <i class="fas fa-exclamation-circle notification-icon"></i>
+                        </div>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">نظارة شمسية عصرية</p>
+                        <p class="product-price">25200.00 ريال</p>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="shoes-4" onclick="window.location.href='product_details.html?id=new_kids_shoes_4'">
+                    <div class="card-image kids-shoes">
+                        <i class="fas fa-heart favorite-icon is-favorited" onclick="toggleFavorite(this)"></i>
+                    </div>
+                    <div class="card-details">
+                        <p class="product-name">حذاء أطفال رياضي</p>
+                        <p class="product-price">12600.00 ريال</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

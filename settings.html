@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">الإعدادات</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 80px;">
+        
+        <section class="settings-group">
+            <div class="setting-item" onclick="window.location.href='manage_account.html'">
+                <p>إدارة حسابي</p>
+                <i class="fas fa-user"></i>
+                <i class="fas fa-angle-left arrow-rtl"></i>
+            </div>
+            <div class="setting-item" onclick="window.location.href='address_book.html'">
+    <p>دفتر العناوين</p>
+    <i class="fas fa-map-marker-alt"></i>
+    <i class="fas fa-angle-left arrow-rtl"></i>
+</div>
+            <div class="setting-item no-border" onclick="window.location.href='payment_options.html'">
+    <p>خيارات الدفع</p>
+    <i class="fas fa-credit-card"></i>
+    <i class="fas fa-angle-left arrow-rtl"></i>
+</div>
+        </section>
+
+        <section class="settings-group">
+            <div class="setting-item" onclick="window.location.href='language_settings.html'">
+        <p>اللغة</p>
+        <i class="fas fa-globe"></i>
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+            <div class="setting-item" onclick="window.location.href='currency_settings.html'">
+        <p>العملة</p>
+        <i class="fas fa-dollar-sign"></i>
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+            <div class="setting-item no-border" onclick="window.location.href='appearance_settings.html'">
+        <p>المظهر</p>
+        <i class="fas fa-question-circle"></i> 
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+        </section>
+        
+        <section class="settings-group">
+            <div class="setting-item" onclick="window.location.href='privacy_policy.html'">
+        <p>سياسة الخصوصية</p>
+        <i class="fas fa-shield-alt"></i>
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+            <div class="setting-item" onclick="window.location.href='terms_and_conditions.html'">
+        <p>الشروط والأحكام</p>
+        <i class="fas fa-file-alt"></i>
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+            <div class="setting-item" onclick="window.location.href='feedback.html'">
+        <p>التقييم والملاحظات</p>
+        <i class="fas fa-edit"></i> 
+        <i class="fas fa-angle-left arrow-rtl"></i>
+    </div>
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+    
+</body>
+</html>

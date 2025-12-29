@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة حسابي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">إدارة حسابي</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content">
+        
+        <section class="account-section">
+            <h2 class="section-title">المعلومات الشخصية</h2>
+            
+            <form class="account-form">
+                <label class="input-label" for="full-name">الاسم الكامل</label>
+                <input type="text" id="full-name" value="المستخدم التجريبي" class="account-input editable-input">
+                
+                <label class="input-label" for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" value="user@example.com" class="account-input editable-input">
+                
+                <button type="submit" class="auth-btn action-button save-changes-btn full-pill-button">
+                    حفظ التعديلات
+                </button>
+            </form>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="account-section">
+            <h2 class="section-title">تغيير كلمة المرور</h2>
+            
+            <form class="account-form">
+                <label class="input-label" for="current-password">كلمة المرور الحالية</label>
+                <input type="password" id="current-password" placeholder="" class="account-input editable-input">
+
+                <label class="input-label" for="new-password">كلمة المرور الجديدة</label>
+                <input type="password" id="new-password" placeholder="" class="account-input editable-input">
+                
+                <div class="password-change-button-container">
+                    <button type="submit" class="auth-btn action-button change-password-btn">
+                        تغيير كلمة المرور
+                    </button>
+                    <div class="thin-white-divider"></div>
+                </div>
+            </form>
+        </section>
+
+        <hr class="section-divider">
+
+        <section class="logout-section">
+            <button class="logout-btn" onclick="logoutUser(event)">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

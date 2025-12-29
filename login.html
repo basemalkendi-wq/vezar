@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login to VEZAR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <main class="auth-container">
+        
+        <div class="logo-auth">VEZAR</div>
+        
+        <h1 class="auth-title">Login</h1>
+
+        <button class="google-btn">
+            <i class="fab fa-google"></i>
+            Continue with Google
+        </button>
+
+        <div class="separator-or">
+            <hr class="separator-line">
+            <span class="or-text">OR</span>
+            <hr class="separator-line">
+        </div>
+
+        <form class="login-form">
+            
+            <input type="email" placeholder="Email" class="auth-input">
+
+            <input type="password" placeholder="Password" class="auth-input">
+            
+            <button type="submit" class="auth-btn login-btn" onclick="loginAndRedirect(event)">
+                Login
+            </button>
+        </form>
+
+        <div class="register-prompt">
+            <p>Don't have an account?</p>
+            <a href="register.html" class="create-one-link">Create one</a>
+        </div>
+
+    </main>
+    
+    <script>
+        function loginAndRedirect(event) {
+    event.preventDefault(); 
+    localStorage.setItem('isAuthenticated', 'true');
+    // === الإضافة الجديدة ===
+    localStorage.setItem('showLoginToast', 'true'); // إضافة علامة الإشعار
+    // ======================
+    window.location.href = 'index.html';
+}
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العملة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">العملة</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+        
+        <section class="language-options-list">
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الريال السعودي (ر.س)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الدرهم الإماراتي (د.إ)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الدينار الكويتي (د.ك)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الريال القطري (ر.ق)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الدينار البحريني (د.ب)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الريال العماني (ر.ع)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الريال اليمني (ريال)</span>
+                <i class="fas fa-check checkmark active"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectCurrency(this)">
+                <span class="language-name">الدولار الأمريكي ($)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        </footer>
+
+    <script>
+        // دالة لتحديد العملة (مماثلة لدالة اختيار اللغة)
+        function selectCurrency(clickedItem) {
+            // 1. إزالة حالة النشاط من كل العلامات في القائمة
+            document.querySelectorAll('.checkmark').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            
+            // 2. إضافة حالة النشاط للعلامة في العنصر الذي تم النقر عليه
+            clickedItem.querySelector('.checkmark').classList.add('active');
+            
+            // *في تطبيق حقيقي*: هنا يتم حفظ اختيار العملة
+        }
+    </script>
+</body>
+</html>

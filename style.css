@@ -1,0 +1,2853 @@
+/* الألوان المستخدمة في التصميم */
+:root {
+    --color-primary: #ffffff;
+    --color-secondary: #d1d1d1;
+    --color-background-dark: #000000;
+    --color-header-footer: #1c1c1c;
+    --color-sale-banner-dark-overlay: #111111;
+    --color-category-brown: #a39575; /* لون قسم المستخدم والفئات */
+    --color-alert-red: #e04444; /* للبادج الأحمر والقلب الممتلئ */
+    --color-seasonal-green: #4CAF50; /* (لم يعد مستخدماً في الفوتر) */
+    --color-card-bg: #222222; /* خلفية بطاقات المنتج */
+    --color-sidebar-bg: #111111;
+    --color-modal-bg: #2d2d2d; /* لون خلفية نافذة البحث المنبثقة */
+    --color-cart-action: #4CAF50; /* لون زر الدفع في السلة */
+    
+    --color-active-footer: #a39575; /* اللون الذهبي/البني للعنصر النشط في الفوتر */
+    --color-setting-icon: #a39575; /* لون أيقونات الإعدادات (لتطابق الصورة) */
+    --color-divider-line: #333333; /* لون الخط الفاصل الداكن بين المجموعات */
+    --color-thin-divider: #ffffff; /* لون الخط الأبيض الخفيف الفاصل */
+}
+
+/* ---------------------------------------------------- */
+/* 1. التنسيق العام والخطوط */
+/* ---------------------------------------------------- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-background-dark);
+    color: var(--color-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- محتوى الصفحة (Main Content) --- */
+.content {
+    padding-top: 60px;
+    padding-bottom: 160px;
+}
+
+/* --- العناوين الرئيسية للأقسام --- */
+.main-categories h2, .discover-more h2, .new-arrivals-products h2, .recently-viewed h2 {
+    text-align: right;
+    margin: 20px 15px 15px;
+    font-size: 22px;
+}
+.recently-viewed h2 {
+    text-align: left; /* العنوان بالإنجليزية في صفحة الحساب */
+    font-size: 18px;
+    margin: 0 15px 15px 15px;
+}
+
+/* ---------------------------------------------------- */
+/* 2. شريط التنقل العلوي للصفحة الرئيسية (Header) */
+/* ---------------------------------------------------- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: transparent;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.icons {
+    display: flex;
+    gap: 20px;
+    font-size: 20px;
+}
+
+.cart-icon {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    left: -10px; /* ليتناسب مع RTL */
+    background-color: var(--color-alert-red);
+    color: white;
+    font-size: 10px;
+    border-radius: 50%;
+    padding: 3px 6px;
+    line-height: 1;
+}
+
+/* ---------------------------------------------------- */
+/* 3. شريط التنقل العلوي لصفحات المفضلة والسلة والفئات (Fav/Cart/Categories Header) */
+/* ---------------------------------------------------- */
+.fav-top-nav {
+    background-color: var(--color-header-footer);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.fav-top-nav .title {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right; /* للعنوان العربي في صفحات مثل طلباتي/الإعدادات */
+}
+
+.fav-top-nav .back-arrow {
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--color-primary);
+    transform: scaleX(-1); /* لقلب السهم لليمين في وضع RTL */
+}
+
+.fav-top-nav .select-all {
+    font-size: 14px;
+    color: var(--color-secondary);
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------- */
+/* 4. شريط التنقل العلوي لصفحة حسابي (My Account Header) */
+/* ---------------------------------------------------- */
+.account-top-nav {
+    background-color: var(--color-background-dark);
+    padding: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.account-top-nav .title {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: left; /* العنوان باللغة الإنجليزية */
+}
+
+
+/* ---------------------------------------------------- */
+/* 5. القائمة الجانبية (Sidebar) */
+/* ---------------------------------------------------- */
+.sidebar {
+    height: 100%;
+    width: 80%;
+    max-width: 300px;
+    position: fixed;
+    z-index: 102;
+    top: 0;
+    right: -100%; /* مخفي إلى اليمين */
+    background-color: var(--color-sidebar-bg);
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.8);
+    direction: rtl;
+    text-align: right;
+}
+
+.sidebar.open {
+    right: 0; /* يظهر من اليمين */
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 101;
+    display: none;
+}
+
+.user-profile-section {
+    background-color: var(--color-category-brown);
+    padding: 30px 20px;
+}
+
+.profile-icon {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+.user-name {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.user-email {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 5px 0 0;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item-sidebar {
+    padding: 15px 20px;
+    font-size: 16px;
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.nav-item-sidebar i {
+    font-size: 20px;
+    margin-right: 15px; /* مسافة بين الأيقونة والنص في الاتجاه RTL */
+}
+
+.active-sidebar {
+    color: var(--color-primary);
+}
+
+.separator {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 15px 0;
+}
+
+/* ---------------------------------------------------- */
+/* 6. Modal خيارات البحث (Search Modal) */
+/* ---------------------------------------------------- */
+.search-options-modal {
+    position: fixed;
+    z-index: 200;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: none; 
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--color-modal-bg);
+    padding: 25px;
+    border-radius: 12px;
+    width: 80%;
+    max-width: 350px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    direction: rtl;
+    text-align: right;
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 25px;
+    color: var(--color-primary);
+}
+
+.search-option-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.search-option-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.search-option-item i {
+    font-size: 20px;
+    color: var(--color-secondary);
+    margin-right: 15px;
+}
+
+.search-option-item span {
+    font-size: 16px;
+    color: var(--color-primary);
+}
+
+/* ---------------------------------------------------- */
+/* 7. قسم الإعلانات المتحرك (Hero Slider) */
+/* ---------------------------------------------------- */
+.hero-slider-container {
+    position: relative;
+    overflow: hidden; 
+    height: 300px;
+    padding-top: 0; 
+}
+
+.hero-slider {
+    display: flex; 
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+    width: 300%; /* لثلاثة إعلانات */
+}
+
+.slider-item {
+    width: calc(100% / 3);
+    height: 100%;
+    flex-shrink: 0; 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    color: var(--color-primary);
+    text-align: center;
+}
+
+/* Overlay لإضفاء المظهر الداكن/الدرامي على الخلفية */
+.slider-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, var(--color-background-dark) 100%);
+    z-index: 1;
+}
+
+.banner-content {
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 20px;
+}
+
+.season-sale {
+    font-size: 32px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.discount-text {
+    font-size: 16px;
+    margin-top: 5px;
+    color: var(--color-secondary);
+}
+
+/* تنسيق نقاط التنقل (Pagination Dots) */
+.pagination-dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 3;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.dot.active {
+    background-color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------- */
+/* 8. الفئات الرئيسية (Main Categories) - شريط أفقي قابل للتمرير */
+/* ---------------------------------------------------- */
+.main-categories {
+    padding: 20px 0 0 0; 
+}
+
+.categories-list {
+    /* الخصائص الجديدة لتمكين السحب الأفقي */
+    display: flex;
+    overflow-x: auto; /* تمكين التمرير الأفقي */
+    padding: 0 15px; /* إضافة الحشو ليتطابق مع باقي الصفحة */
+    gap: 15px; /* التباعد بين العناصر */
+    /* إخفاء شريط التمرير */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* خاصية إخفاء شريط التمرير في Chrome/Safari */
+.categories-list::-webkit-scrollbar {
+    display: none;
+}
+
+.category-item {
+    /* منع العناصر من التقلص وتحديد عرض ثابت */
+    flex-shrink: 0;
+    width: 80px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    text-align: center;
+}
+
+.category-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 5px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.category-circle.all, .category-circle.women {
+    background-color: var(--color-category-brown);
+}
+
+.category-circle.men {
+    background-image: url('placeholder-men.jpg');
+}
+
+.category-circle.electronics {
+    background-image: url('placeholder-electronics.jpg');
+}
+/* تنسيقات عامة للفئات الجديدة (لون بني افتراضي) */
+.category-circle.shoes, .category-circle.home, .category-circle.lingerie, 
+.category-circle.kids, .category-circle.jewelry, .category-circle.office, 
+.category-circle.curve, .category-circle.beauty, .category-circle.bags, 
+.category-circle.toys, .category-circle.appliances, .category-circle.pets, 
+.category-circle.seasonal {
+    background-color: var(--color-category-brown);
+}
+
+/* ---------------------------------------------------- */
+/* 9. اكتشف المزيد (Discover More) */
+/* ---------------------------------------------------- */
+.discover-more {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.more-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.grid-item {
+    height: 250px;
+    border-radius: 10px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 20px;
+    background-size: cover;
+    background-position: center;
+}
+
+.grid-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 50%);
+    z-index: 1;
+}
+.grid-item p {
+    z-index: 2;
+    margin: 0;
+}
+
+.new-arrivals {
+    background-image: url('placeholder-new-arrivals-bg.jpg');
+}
+
+.best-sellers {
+    background-image: url('placeholder-best-sellers-bg.jpg');
+}
+
+/* ---------------------------------------------------- */
+/* 10. المنتجات الجديدة (New Arrivals Products) */
+/* ---------------------------------------------------- */
+.new-arrivals-products {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding-bottom: 20px;
+}
+
+.product-card {
+    background-color: var(--color-card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.card-image {
+    height: 180px;
+    position: relative;
+    background-color: var(--color-header-footer);
+    background-size: cover;
+    background-position: center;
+}
+
+.blue-sweater {
+    background-image: url('placeholder-blue-sweater.jpg');
+    background-color: #f0f0f0;
+}
+
+.colorful-shoe {
+    background-image: url('placeholder-colorful-shoe.jpg');
+    background-color: #ffffff;
+}
+
+/* === تنسيقات المفضلة الديناميكية === */
+.favorite-icon {
+    position: absolute;
+    top: 10px;
+    left: 10px; 
+    color: var(--color-primary);
+    font-size: 20px;
+    z-index: 3;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.favorite-icon.is-favorited {
+    color: var(--color-alert-red);
+}
+
+.favorite-icon:active {
+    transform: scale(1.1);
+}
+/* ============================================== */
+
+/* نمط الإشعار في المنتجات السوداء */
+.notification-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.notification-icon {
+    color: var(--color-primary);
+    font-size: 24px;
+}
+
+.card-details {
+    padding: 10px;
+    padding-bottom: 15px;
+    text-align: right;
+}
+
+.product-name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.product-price {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 11. شريط التنقل السفلي (Footer) */
+/* ---------------------------------------------------- */
+.bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    background-color: var(--color-header-footer);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    /* توحيد الاتجاه للغة الإنجليزية لتطابق الترتيب (Home, Categories, ...) */
+    direction: ltr; 
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--color-secondary); /* لون الأيقونات غير النشطة (رمادي) */
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.3s ease; 
+}
+
+.nav-item i {
+    font-size: 22px;
+    margin-bottom: 3px;
+}
+
+/* === العنصر النشط (Active) === */
+.nav-item.active {
+    /* تغيير لون الأيقونة والنص إلى اللون البني/الذهبي */
+    color: var(--color-active-footer); 
+}
+
+/* إزالة تنسيق seasonal-active القديم لتطبيق التنسيق الموحد */
+.nav-item.seasonal-active {
+    color: var(--color-secondary); 
+}
+
+/* ---------------------------------------------------- */
+/* 12. رسائل الصفحات الفارغة (Empty Pages) */
+/* ---------------------------------------------------- */
+
+/* رسالة المفضلة الفارغة */
+.empty-favorites {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--color-secondary);
+    margin-top: 100px;
+}
+
+.empty-favorites i {
+    font-size: 80px;
+    color: var(--color-header-footer);
+    margin-bottom: 20px;
+}
+
+/* رسالة السلة الفارغة */
+.empty-cart {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--color-secondary);
+    margin-top: 100px;
+}
+
+.empty-cart i {
+    font-size: 80px;
+    color: var(--color-header-footer);
+    margin-bottom: 20px;
+}
+
+/* رسالة الموسمية الفارغة */
+.empty-seasonal {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--color-secondary);
+    margin-top: 100px;
+}
+
+.empty-seasonal i {
+    font-size: 80px;
+    color: var(--color-header-footer);
+    margin-bottom: 20px;
+}
+
+.empty-favorites h3, .empty-cart h3, .empty-seasonal h3 {
+    font-size: 20px;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.empty-favorites p, .empty-cart p, .empty-seasonal p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* ---------------------------------------------------- */
+/* 13. شريط الأدوات السفلي لعربة التسوق (Cart Bottom Toolbar) */
+/* ---------------------------------------------------- */
+.cart-bottom-toolbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-header-footer);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.total-summary {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+.summary-text {
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+.total-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin: 2px 0 0;
+}
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.pay-btn {
+    background-color: var(--color-cart-action);
+    color: var(--color-primary);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.pay-btn:hover {
+    background-color: #43a047;
+}
+
+.icon-actions {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+    color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 14. صفحة حسابي (My Account) */
+/* ---------------------------------------------------- */
+
+/* بطاقة المستخدم الترحيبية */
+.user-card {
+    background-color: var(--color-header-footer);
+    margin: 10px 15px;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    direction: ltr; /* لضمان عرض النص الإنجليزي من اليسار */
+}
+
+.profile-icon-lg {
+    font-size: 40px;
+    color: var(--color-primary);
+    margin-right: 15px;
+}
+
+.user-info {
+    text-align: left;
+}
+
+.welcome-text {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.arabic-name {
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin: 2px 0 0;
+    direction: rtl; /* لضمان عرض الاسم العربي بشكل صحيح */
+}
+
+/* قائمة الخيارات */
+.account-options-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    direction: ltr; 
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+}
+
+.option-icon-text {
+    display: flex;
+    align-items: center;
+}
+
+.option-icon-text i {
+    font-size: 20px;
+    color: var(--color-primary);
+    margin-right: 15px;
+    width: 25px; /* لتنظيم محاذاة الأيقونات */
+}
+
+.option-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+    text-align: left;
+}
+
+.option-description {
+    font-size: 12px;
+    color: var(--color-secondary);
+    margin: 2px 0 0;
+    text-align: left;
+}
+
+.arrow-icon {
+    font-size: 18px;
+    color: var(--color-secondary);
+}
+
+.account-separator {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 20px 15px;
+}
+
+/* ---------------------------------------------------- */
+/* 15. قسم شوهدت مؤخراً (Recently Viewed) */
+/* ---------------------------------------------------- */
+
+.recently-viewed {
+    margin-top: 10px;
+}
+
+.viewed-items-list {
+    /* تفعيل التمرير الأفقي */
+    display: flex;
+    overflow-x: auto;
+    padding: 0 15px 20px 15px;
+    gap: 10px;
+    /* إخفاء شريط التمرير */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.viewed-items-list::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* تنسيق الرسالة التوضيحية */
+.empty-viewed-message {
+    padding: 10px 0;
+    text-align: center;
+    width: 100%; 
+    color: var(--color-secondary);
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+
+/* تنسيق بطاقات المنتج (للاستخدام المستقبلي) */
+.viewed-card {
+    flex-shrink: 0;
+    width: 120px; 
+    background-color: var(--color-header-footer);
+    border-radius: 8px;
+    overflow: hidden;
+    padding-bottom: 8px;
+    direction: ltr; 
+}
+
+.viewed-image-container {
+    height: 120px;
+    background-color: #f5f5f5; /* لون فاتح للخلفية */
+    position: relative;
+    overflow: hidden;
+}
+
+.viewed-product-name {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 8px 8px 0;
+    color: var(--color-primary);
+}
+
+.viewed-product-category {
+    font-size: 12px;
+    color: var(--color-secondary);
+    margin: 2px 8px 0;
+}
+
+.viewed-fav-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: var(--color-alert-red);
+    font-size: 16px;
+}
+
+/* ---------------------------------------------------- */
+/* 16. صفحة جميع الفئات (All Categories) */
+/* ---------------------------------------------------- */
+
+.all-categories-grid {
+    display: grid;
+    /* تخطيط شبكي بعمودين متساويين */
+    grid-template-columns: 1fr 1fr;
+    gap: 10px; /* تباعد بين البطاقات */
+    padding: 10px 15px 20px 15px;
+}
+
+.category-card {
+    position: relative;
+    height: 180px; /* ارتفاع ثابت للبطاقة */
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: var(--color-header-footer); /* لون الخلفية الداكن للبطاقات الفارغة */
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+    
+    display: flex;
+    align-items: flex-end;
+    padding: 10px;
+}
+
+/* تنسيق البطاقات الفارغة (التي تظهر علامة X حمراء في الصور) */
+.category-card.empty-card {
+    background-color: var(--color-header-footer);
+    /* محاكاة علامة X الحمراء (يمكن تحسينها باستخدام صورة خلفية) */
+    background-image: linear-gradient(to top right, transparent calc(50% - 1px), var(--color-alert-red), transparent calc(50% + 1px)), 
+                      linear-gradient(to top left, transparent calc(50% - 1px), var(--color-alert-red), transparent calc(50% + 1px));
+    background-size: 100% 100%;
+}
+
+.category-card p {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-primary);
+    z-index: 2; /* فوق التظليل */
+}
+
+/* إضافة تظليل سفلي لجعل النص مقروءاً فوق الصور */
+.category-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 50%);
+    z-index: 1;
+    border-radius: 8px;
+}
+
+/* ---------------------------------------------------- */
+/* 17. صفحة طلباتي (My Orders) */
+/* ---------------------------------------------------- */
+
+.orders-tab-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-bottom: 1px solid var(--color-header-footer);
+    margin-bottom: 20px;
+    padding: 0 15px;
+    height: 48px; /* ارتفاع ثابت لشريط التبويب */
+}
+
+.tab-item {
+    position: relative;
+    font-size: 16px;
+    padding: 10px 0;
+    color: var(--color-secondary); /* لون النص غير النشط */
+    cursor: pointer;
+    transition: color 0.3s ease;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.tab-item.active {
+    color: var(--color-active-footer); /* اللون النشط (الذهبي/البني) */
+}
+
+/* الخط السفلي (Indicator) */
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; /* ليتداخل مع الـ border-bottom */
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-active-footer);
+    transition: left 0.3s ease, right 0.3s ease; /* للانتقال السلس */
+}
+
+.tab-content {
+    padding: 0 15px;
+    transition: opacity 0.4s ease;
+}
+
+.tab-content.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.tab-content.visible {
+    display: block;
+    opacity: 1;
+}
+
+/* تنسيق الرسالة عند خلو الطلبات */
+.empty-orders {
+    text-align: center;
+    padding: 50px 0;
+    color: var(--color-secondary);
+}
+
+.empty-orders i {
+    font-size: 60px;
+    color: var(--color-header-footer);
+    margin-bottom: 15px;
+}
+
+/* ---------------------------------------------------- */
+/* 18. صفحة الإعدادات (Settings) */
+/* ---------------------------------------------------- */
+
+.settings-group {
+    /* تم إضافة هامش سفلي هنا لعمل الخط الفاصل بين المجموعات */
+    margin-bottom: 25px; 
+    border-bottom: 1px solid var(--color-divider-line); /* الخط الفاصل بين المجموعات */
+    padding-bottom: 5px;
+    background-color: var(--color-background-dark); 
+    border-radius: 0; 
+    overflow: hidden; 
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 15px; /* إضافة الحشو ليتطابق مع المحاذاة */
+    padding-right: 15px;
+}
+
+/* إزالة الخط الفاصل للمجموعة الأخيرة */
+.settings-group:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* خط فاصل خفيف بين العناصر */
+    cursor: pointer;
+    direction: rtl;
+}
+
+/* إزالة الخط الفاصل للعنصر الأخير داخل كل مجموعة */
+.setting-item:last-child {
+    border-bottom: none; 
+}
+
+/* === تنسيق الأيقونات والنص === */
+
+.setting-item p {
+    order: 2; 
+    flex-grow: 1;
+    font-size: 16px;
+    font-weight: normal;
+    margin: 0;
+    text-align: right;
+}
+
+/* أيقونة الأيقونة الرئيسية (على اليمين: المستخدم، اللغة، الخصوصية) */
+.setting-item i:first-child {
+    order: 3; 
+    font-size: 20px;
+    color: var(--color-setting-icon); /* === اللون الذهبي/البني === */
+    margin-right: 0;
+    margin-left: 15px; 
+}
+
+/* أيقونة السهم الأيسر (arrow-rtl) */
+.setting-item .arrow-rtl {
+    order: 1; 
+    font-size: 20px;
+    color: var(--color-secondary);
+    margin: 0;
+    margin-right: 15px;
+    transform: scaleX(-1); /* لقلب السهم ليكون متجهًا لليسار */
+}
+
+/* ---------------------------------------------------- */
+/* 19. صفحة من نحن (About Us) */
+/* ---------------------------------------------------- */
+
+.about-us-container {
+    background-color: var(--color-header-footer); /* لون الخلفية الداكن للبطاقة */
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    direction: rtl; /* لضمان النص العربي */
+    text-align: right;
+}
+
+.about-us-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-category-brown); /* اللون البني/الذهبي للعناوين */
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.about-us-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--color-primary);
+}
+
+/* ---------------------------------------------------- */
+/* 20. صفحة التواصل معنا (Contact Us) */
+/* ---------------------------------------------------- */
+
+.contact-grid {
+    display: grid;
+    /* شبكة بعمودين متساويين */
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 15px;
+}
+
+/* نمط البطاقات الأساسي */
+.contact-card {
+    background-color: var(--color-header-footer); /* خلفية البطاقة السوداء */
+    border-radius: 12px;
+    height: 150px; /* ارتفاع قياسي للبطاقة المربعة */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+.contact-card i {
+    font-size: 45px;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.contact-card p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--color-primary);
+}
+
+/* تنسيق بطاقة الهاتف (Phone Card) لتأخذ مساحة عمودين */
+.contact-card.phone {
+    grid-column: span 2;
+    height: 100px; /* ارتفاع أقل للهاتف */
+}
+
+
+/* === ألوان العلامات التجارية === */
+
+/* فيسبوك (أزرق) */
+.contact-card.facebook i {
+    color: #1877F2;
+}
+
+/* انستجرام (تدرج ألوان - نستخدم لونًا تقريبيًا) */
+.contact-card.instagram i {
+    color: #C13584;
+}
+
+/* تيك توك (أبيض/أسود - نستخدم اللون الأبيض البارز) */
+.contact-card.tiktok i {
+    color: var(--color-primary);
+}
+
+/* سناب شات (أصفر مع حدود سوداء) */
+.contact-card.snapchat i {
+    /* لإضافة الحدود الصفراء حول الأيقونة السوداء */
+    color: #FFFC00; 
+    border: 3px solid #FFFC00;
+    border-radius: 8px;
+    padding: 3px;
+    background-color: var(--color-header-footer);
+}
+
+/* واتساب (أخضر) */
+.contact-card.whatsapp i {
+    color: #25D366;
+}
+
+/* تويتر (أزرق فاتح) */
+.contact-card.twitter i {
+    color: #1DA1F2;
+}
+
+/* الهاتف (لون عادي) */
+.contact-card.phone i {
+    color: var(--color-primary);
+}
+
+
+/* ---------------------------------------------------- */
+/* قاعدة عامة لتغيير شكل مؤشر الماوس إلى يد عند النقر */
+/* ---------------------------------------------------- */
+
+/* العناصر التفاعلية العامة (الروابط والأزرار) */
+a, button {
+    cursor: pointer;
+}
+
+/* عناصر القائمة الجانبية وشريط التنقل السفلي */
+.nav-item, .nav-item-sidebar {
+    cursor: pointer;
+}
+
+/* بطاقات المنتجات والفئات وعناصر الـ Grid التفاعلية */
+.product-card, .category-item, .grid-item, .contact-card {
+    cursor: pointer;
+}
+
+/* أيقونات التفاعل الخاصة (مثل القلب، البحث، الإشعارات) */
+.menu-icon, .search-icon, .wishlist-icon, .cart-icon, .favorite-icon, .option-item, .tab-item {
+    cursor: pointer;
+}
+
+/* عناصر الإعدادات والبنرات القابلة للنقر */
+.setting-item, .banner-content {
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------- */
+/* 21. شاشة المصادقة (التسجيل/الـ Login) */
+/* ---------------------------------------------------- */
+
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 25px; /* حشو علوي كبير */
+    min-height: 100vh;
+    background-color: var(--color-background-dark);
+}
+
+.logo-auth {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 50px;
+}
+
+.auth-title {
+    font-size: 24px;
+    font-weight: normal;
+    color: var(--color-primary);
+    margin-bottom: 30px;
+}
+
+/* زر التسجيل عبر جوجل */
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 350px;
+    padding: 12px;
+    background-color: transparent;
+    border: 1px solid var(--color-secondary);
+    border-radius: 8px;
+    color: var(--color-primary);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.google-btn i {
+    font-size: 20px;
+    margin-right: 10px;
+}
+
+.google-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* الخط الفاصل "OR" */
+.separator-or {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 350px;
+    margin: 30px 0;
+}
+
+.separator-line {
+    flex-grow: 1;
+    border: none;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.or-text {
+    color: var(--color-secondary);
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+/* حقول الإدخال (Inputs) */
+.register-form, .login-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 350px;
+}
+
+.auth-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: var(--color-background-dark); /* خلفية سوداء */
+    border: 1px solid var(--color-primary); /* حدود بيضاء نحيفة */
+    border-radius: 8px;
+    color: var(--color-primary);
+    font-size: 16px;
+    box-sizing: border-box; 
+}
+
+.auth-input::placeholder {
+    color: var(--color-secondary);
+}
+
+/* أزرار التسجيل/الـ Login الرئيسية */
+.auth-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* زر إنشاء حساب جديد (Create New Account) */
+.create-account-btn {
+    background-color: var(--color-category-brown); /* اللون الذهبي/البني النشط */
+    color: var(--color-primary);
+    margin-top: 5px;
+}
+
+/* زر تسجيل الدخول (Login) */
+.login-btn {
+    background-color: var(--color-category-brown); /* اللون الذهبي/البني النشط */
+    color: var(--color-primary);
+    margin-top: 15px;
+}
+
+.auth-btn:hover {
+    opacity: 0.9;
+}
+
+/* رابط تسجيل الدخول/إنشاء الحساب */
+.login-prompt, .register-prompt {
+    display: flex;
+    font-size: 14px;
+    margin-top: 30px;
+}
+
+.login-prompt p, .register-prompt p {
+    color: var(--color-secondary);
+    margin: 0;
+}
+
+.login-link, .create-one-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------- */
+/* 22. إشعار تسجيل الدخول (Toast Notification) */
+/* ---------------------------------------------------- */
+
+.toast-notification {
+    position: fixed;
+    top: 0; /* يظهر مباشرة أسفل الحافة العلوية */
+    left: 0;
+    right: 0;
+    background-color: #388E3C; /* خلفية خضراء داكنة (مطابقة للصورة) */
+    color: var(--color-primary);
+    text-align: left; /* المحاذاة لليسار كما في الصورة */
+    padding: 10px 15px;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 200; /* أعلى من الـ Header */
+    display: none; /* مخفي في البداية */
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.toast-notification.show {
+    display: block;
+    opacity: 1;
+}
+
+/* ---------------------------------------------------- */
+/* 23. صفحة إدارة الحساب (Manage Account) */
+/* ---------------------------------------------------- */
+
+.account-section {
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.account-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-label {
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin-bottom: 5px;
+    text-align: right;
+}
+
+.account-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: var(--color-background-dark);
+    border: none;
+    border-bottom: 1px solid var(--color-secondary); /* خط فاصل أسفل الحقل */
+    color: var(--color-primary);
+    font-size: 16px;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+.account-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-active-footer); /* تغيير لون الخط عند التركيز */
+}
+
+/* تنسيق الحقول القابلة للتعديل */
+.account-input.editable-input {
+    font-weight: normal; 
+    color: var(--color-primary);
+    border-bottom: 1px solid var(--color-secondary);
+    padding-bottom: 12px; 
+    margin-bottom: 25px; 
+}
+
+
+/* الأزرار الرئيسية في النموذج */
+.action-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* زر حفظ التعديلات */
+.save-changes-btn {
+    background-color: var(--color-category-brown); /* اللون الذهبي/البني */
+    color: var(--color-primary);
+    margin-top: 5px;
+    margin-bottom: 20px;
+    border-radius: 50px; /* مستدير الحواف بالكامل */
+}
+
+/* زر تغيير كلمة المرور */
+.change-password-btn {
+    background-color: var(--color-category-brown);
+    color: var(--color-primary);
+    margin-top: 5px;
+    
+    /* جعل الزر مستديراً بالكامل (Pill Shape) */
+    border-radius: 50px;
+    
+    /* إزالة الخطوط الفاصلة هنا ليتم إضافتها بواسطة div.thin-white-divider */
+    border: none;
+    padding-bottom: 15px; /* قيمة عادية */
+    margin-bottom: 0; /* لا يوجد هامش هنا */
+    
+    /* ملاحظة: التوسيط يتم عبر حاويته في HTML */
+}
+
+/* الخط الفاصل الأبيض الرفيع (الجديد) */
+.thin-white-divider {
+    height: 1px;
+    background-color: var(--color-primary); /* لون أبيض */
+    margin: 30px 15px 0 15px; /* هامش علوي وبعد الزر، وحشو جانبي */
+}
+
+/* الخطوط الفاصلة بين الأقسام */
+.section-divider {
+    border: none;
+    border-top: 1px solid var(--color-divider-line);
+    margin: 20px 0;
+    width: 100%;
+}
+
+/* === زر تسجيل الخروج (Logout Button) === */
+.logout-section {
+    padding: 0 15px;
+    margin-top: 30px; /* فصله عن القسم الذي يسبقه */
+}
+
+.logout-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-background-dark); 
+    
+    /* تنسيق الحدود الخارجية (Outlined Button) */
+    border: 1.5px solid var(--color-alert-red); /* حدود حمراء برتقالية */
+    border-radius: 50px; /* حواف مستديرة بالكامل */
+    
+    color: var(--color-alert-red); /* نص أحمر */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center; 
+    transition: background-color 0.2s;
+    
+    /* تعديلات المحاذاة للأيقونة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logout-btn i {
+    margin-right: 10px; /* تم عكس الاتجاه ليتناسب مع RTL في الكود */
+    transform: scaleX(-1); /* لقلب أيقونة الخروج لليمين في وضع RTL */
+    font-size: 18px;
+    vertical-align: middle;
+}
+
+.logout-btn:hover {
+    background-color: rgba(224, 68, 68, 0.1);
+}
+
+/* ---------------------------------------------------- */
+/* 24. صفحة دفتر العناوين (Address Book) */
+/* ---------------------------------------------------- */
+
+.address-list {
+    padding: 15px;
+}
+
+.address-card {
+    background-color: var(--color-header-footer); /* خلفية البطاقة الداكنة */
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    
+    /* استخدام Flex لتوزيع العناصر */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    direction: rtl; /* اتجاه عربي */
+}
+
+/* === أيقونات الحذف والتعديل (اليسار) === */
+.address-icons-actions {
+    display: flex;
+    align-items: flex-start;
+    /* === التصحيح: استخدام gap لضمان تناسق التباعد === */
+    gap: 10px; 
+    
+    position: absolute; 
+    left: 15px; /* تثبيتها على اليسار */
+    right: auto;
+    top: 15px;
+}
+
+.delete-icon {
+    color: var(--color-alert-red); /* أيقونة الحذف باللون الأحمر */
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.edit-icon {
+    color: var(--color-primary); /* أيقونة التعديل باللون الأبيض */
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* تفاصيل العنوان (في المنتصف) */
+.address-details {
+    flex-grow: 1;
+    text-align: right;
+    /* ترك مساحة على اليسار لأيقونات الحذف والتعديل */
+    margin-left: 70px; 
+    /* ترك مساحة على اليمين لدائرة التحديد */
+    margin-right: 30px; 
+}
+
+.address-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin: 0 0 5px 0;
+}
+
+.address-details p {
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* حاوية زر الراديو (على اليمين) */
+.radio-button-container {
+    position: absolute;
+    right: 15px;
+    left: auto; /* إلغاء التعيين السابق */
+    top: 15px;
+}
+
+/* زر الاختيار الدائري (Radio Button) */
+.radio-button {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--color-secondary);
+    background-color: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* زر الاختيار النشط */
+.radio-button.active {
+    border-color: var(--color-active-footer); /* حدود ذهبية/بنية */
+    background-color: var(--color-active-footer); /* لون داخلي ذهبي/بني */
+    
+    /* إضافة نقطة بيضاء في المنتصف للزر النشط */
+    background-image: radial-gradient(circle, white 40%, var(--color-active-footer) 40%);
+}
+
+/* ---------------------------------------------------- */
+/* 25. شريط أدوات دفتر العناوين (Bottom Toolbar) */
+/* ---------------------------------------------------- */
+
+.address-bottom-toolbar {
+    position: fixed;
+    /* تثبيته فوق الـ bottom-nav */
+    bottom: 70px; 
+    left: 0;
+    right: 0;
+    background-color: var(--color-background-dark);
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.address-bottom-toolbar button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    width: 48%; /* لضمان عرض الزرين بجوار بعضهما البعض */
+}
+
+/* زر تأكيد الموقع (Confirm Button) - اللون الذهبي/البني (يمين) */
+.confirm-btn {
+    background-color: var(--color-category-brown);
+    color: var(--color-primary);
+    border-radius: 50px; /* حواف مستديرة بالكامل */
+    justify-content: center;
+    order: 2; /* جعله على اليمين */
+}
+
+.confirm-btn i {
+    margin-right: 8px;
+    transform: scaleX(-1); /* لقلب علامة الصح لليمين */
+}
+
+/* زر الإضافة (Add Button) - اللون الداكن/الأسود (يسار) */
+.add-btn {
+    background-color: var(--color-header-footer);
+    color: var(--color-primary);
+    border-radius: 50px; /* حواف مستديرة بالكامل */
+    justify-content: center;
+    order: 1; /* جعله على اليسار */
+}
+
+.add-btn i {
+    margin-right: 8px;
+}
+
+/* ---------------------------------------------------- */
+/* 26. صفحة خيارات الدفع (Payment Options) */
+/* ---------------------------------------------------- */
+
+.payment-options-list {
+    padding: 15px;
+    direction: rtl;
+}
+
+.payment-option-card {
+    background-color: var(--color-background-dark);
+    padding: 15px;
+    border-bottom: 1px solid var(--color-divider-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.icon-and-details {
+    display: flex;
+    align-items: center;
+    order: 2; 
+}
+
+.payment-icon {
+    font-size: 24px;
+    color: var(--color-category-brown); /* لون أيقونات الدفع (بني/ذهبي) */
+    
+    /* === التعديل هنا: تحديد عرض ثابت للأيقونة وحقل الهامش === */
+    min-width: 30px; /* ضمان عرض لا يقل عن 30px للأيقونة */
+    margin-left: 15px;
+    margin-right: 0;
+    /* ======================================================= */
+}
+
+.details {
+    text-align: right;
+    margin-left: 15px;
+}
+
+.method-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.method-subtitle {
+    font-size: 13px;
+    color: var(--color-secondary);
+    margin: 3px 0 0;
+}
+
+/* زر الراديو الخاص بالدفع (الموقع الجديد: أقصى اليمين) */
+.payment-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--color-secondary);
+    background-color: transparent;
+    flex-shrink: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    order: 1; 
+}
+
+.payment-radio.active {
+    border-color: var(--color-category-brown);
+    background-color: var(--color-category-brown);
+    /* إضافة النقطة البيضاء في المنتصف */
+    background-image: radial-gradient(circle, white 40%, var(--color-category-brown) 40%);
+}
+
+/* ---------------------------------------------------- */
+/* 27. شريط تأكيد الدفع الثابت (Payment Confirm Toolbar) */
+/* ---------------------------------------------------- */
+.payment-confirm-toolbar {
+    position: fixed;
+    bottom: 70px; /* فوق شريط التنقل السفلي */
+    left: 0;
+    right: 0;
+    background-color: var(--color-background-dark);
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.confirm-payment-btn {
+    width: 90%;
+    max-width: 350px;
+    padding: 15px;
+    background-color: var(--color-category-brown);
+    /* تغيير لون النص إلى الأسود */
+    color: var(--color-background-dark); 
+    border: none;
+    border-radius: 50px; /* مستدير بالكامل */
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* ---------------------------------------------------- */
+/* 28. Modal إضافة/تعديل العنوان */
+/* ---------------------------------------------------- */
+
+.add-address-modal {
+    /* يجعل الـ Modal يظهر فوق كل شيء آخر */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* خلفية داكنة شفافة */
+    display: none; /* مخفي افتراضياً */
+    justify-content: center;
+    align-items: flex-end; /* لجعله يظهر من الأسفل */
+    z-index: 300;
+}
+
+.modal-content-address {
+    background-color: var(--color-background-dark);
+    width: 100%;
+    /* ارتفاع يغطي معظم الشاشة */
+    height: auto; 
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    padding: 25px 15px 40px 15px; /* حشو سفلي كبير لإخفاءه تحت الشاشة */
+    box-sizing: border-box;
+    transform: translateY(100%); /* مخفي أسفل الشاشة */
+    transition: transform 0.4s ease-out; /* حركة سلسة للظهور */
+}
+
+/* حالة ظهور الـ Modal (يجب تفعيلها بالـ JavaScript) */
+.add-address-modal[style*="display: flex"] .modal-content-address {
+    transform: translateY(0);
+}
+
+
+.modal-address-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 30px;
+    text-align: right;
+}
+
+.modal-input-label {
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin-bottom: 5px;
+    text-align: right;
+    display: block; /* لضمان أخذ السطر كاملاً */
+}
+
+.modal-address-input {
+    width: 100%;
+    padding: 12px 0; /* حشو أفقي صفر */
+    margin-bottom: 30px; /* هامش سفلي كبير للفصل */
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--color-secondary);
+    color: var(--color-primary);
+    font-size: 16px;
+    box-sizing: border-box;
+    text-align: right;
+}
+
+.modal-address-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-active-footer);
+}
+
+/* زر "إضافة العنوان" (بنفس نمط زر الـ Login/Register) */
+.add-address-btn {
+    background-color: var(--color-category-brown);
+    color: var(--color-primary);
+    border-radius: 50px;
+    margin-top: 30px; 
+    padding: 15px;
+    width: 100%;
+}
+
+/* ---------------------------------------------------- */
+/* 29. Modal تأكيد الحذف (Delete Confirmation) */
+/* ---------------------------------------------------- */
+
+.delete-confirm-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* خلفية داكنة جداً */
+    display: none; /* مخفي افتراضياً */
+    justify-content: center;
+    align-items: center; /* توسيط في المنتصف */
+    z-index: 400;
+}
+
+.modal-content-confirm {
+    background-color: var(--color-header-footer); /* خلفية الصندوق الداكنة */
+    width: 85%;
+    max-width: 350px;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    direction: rtl;
+}
+
+.modal-confirm-title {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 15px;
+}
+
+.modal-confirm-message {
+    font-size: 16px;
+    color: var(--color-secondary);
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.confirm-actions {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+    width: 100%;
+}
+
+.delete-action-btn, .cancel-action-btn {
+    flex-grow: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* زر "حذف" (اللون الذهبي/البني) */
+.delete-action-btn {
+    background-color: var(--color-category-brown);
+    color: var(--color-primary);
+}
+
+/* زر "إلغاء" (اللون الرمادي/الشفاف) */
+.cancel-action-btn {
+    background-color: transparent;
+    color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 30. صفحة إعدادات اللغة (Language Settings) */
+/* ---------------------------------------------------- */
+
+.language-options-list {
+    padding: 0 15px;
+    direction: rtl; /* الاتجاه من اليمين لليسار */
+}
+
+.language-option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-divider-line);
+    cursor: pointer;
+}
+
+/* العنصر الأخير في القائمة (English) بدون خط فاصل سفلي */
+.language-options-list .language-option-item:last-child {
+    border-bottom: none;
+}
+
+.language-name {
+    font-size: 16px;
+    color: var(--color-primary);
+    flex-grow: 1;
+    text-align: right;
+}
+
+.checkmark {
+    font-size: 20px;
+    color: var(--color-background-dark); /* لون مخفي في البداية */
+    opacity: 0;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+/* علامة الاختيار النشطة (اللون الذهبي/البني) */
+.checkmark.active {
+    color: var(--color-active-footer); /* اللون الذهبي/البني */
+    opacity: 1;
+}
+
+/* ---------------------------------------------------- */
+/* 31. صفحة إعدادات المظهر (Appearance Settings) */
+/* ---------------------------------------------------- */
+
+.appearance-options-list {
+    padding: 15px;
+    direction: rtl;
+}
+
+.theme-option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0; /* مسافة داخلية للعناصر غير النشطة */
+    margin-bottom: 10px; /* تباعد بين العناصر */
+    cursor: pointer;
+    color: var(--color-primary);
+    transition: background-color 0.3s ease;
+}
+
+/* التنسيق الخاص بالبطاقة النشطة (وضع النظام) */
+.active-theme-card {
+    /* override padding for the card */
+    padding: 15px; 
+    
+    /* الألوان المستخدمة في البطاقة النشطة */
+    background-color: var(--color-active-footer-lighter); 
+    border: 1px solid var(--color-active-footer); 
+    border-radius: 12px;
+    
+    /* لتبدو البطاقة النشطة أكثر بروزًا */
+    margin-bottom: 15px;
+}
+
+.theme-name {
+    font-size: 16px;
+    font-weight: bold;
+    flex-grow: 1; /* لملء المساحة بين علامة الصح وأيقونة الحالة */
+    text-align: right;
+    margin: 0 15px; /* تباعد بين علامة الصح وأيقونة الحالة */
+}
+
+.status-icon {
+    font-size: 20px;
+    color: var(--color-category-brown); /* لون الأيقونات (الشمس/القمر/النظام) */
+    flex-shrink: 0;
+}
+
+/* علامة الصح (في أقصى اليسار) */
+.checkmark {
+    font-size: 20px;
+    color: transparent; /* مخفية افتراضيًا */
+    opacity: 1;
+    flex-shrink: 0;
+}
+
+/* علامة الصح النشطة */
+.checkmark.active {
+    color: var(--color-active-footer); /* لون ذهبي/بني للعلامة النشطة */
+}
+
+/* ---------------------------------------------------- */
+/* 32. صفحة سياسة الخصوصية (Privacy Policy) */
+/* ---------------------------------------------------- */
+
+.policy-container {
+    padding: 0 15px;
+    direction: rtl;
+    text-align: right;
+}
+
+.policy-intro {
+    font-size: 14px;
+    color: var(--color-secondary);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.policy-section {
+    margin-bottom: 25px;
+}
+
+.section-heading {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-category-brown); /* اللون الذهبي/البني للعناوين الفرعية */
+    margin-bottom: 8px;
+}
+
+.section-body {
+    font-size: 15px;
+    color: var(--color-primary);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------------------------------------------------- */
+/* 33. صفحة تقديم الملاحظات (Feedback Page) */
+/* ---------------------------------------------------- */
+
+.feedback-form {
+    padding: 20px 15px;
+}
+
+.feedback-question {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 25px;
+    text-align: right;
+}
+
+.feedback-options-group {
+    margin-bottom: 30px;
+}
+
+.feedback-option {
+    display: flex;
+    /* يستخدم row-reverse لوضع مربع الاختيار على اليسار والنص على اليمين */
+    flex-direction: row-reverse; 
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: transparent;
+    transition: background-color 0.2s;
+}
+
+/* التمييز للخيار المحدد في الصورة (الخلفية الداكنة حول النص) */
+.feedback-option.selected {
+    background-color: rgba(255, 255, 255, 0.05); /* خلفية داكنة خفيفة */
+    border: 1px solid var(--color-category-brown); /* حدود ذهبية/بنية للخيار المحدد */
+}
+
+.feedback-option .option-text {
+    font-size: 15px;
+    color: var(--color-primary);
+    margin: 0;
+    flex-grow: 1; 
+    text-align: right;
+}
+
+/* إخفاء مربع الاختيار الافتراضي */
+.feedback-option input[type="checkbox"] {
+    display: none;
+}
+
+/* تنسيق مربع الاختيار المخصص (الإطار) */
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--color-primary); /* حدود بيضاء/فاتحة */
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 15px; /* مسافة عن النص */
+    flex-shrink: 0; 
+}
+
+/* تنسيق مربع الاختيار المحدد (لون العلامة داخل المربع) */
+.custom-checkbox.checked-box {
+    border-color: var(--color-category-brown);
+    background-color: var(--color-category-brown);
+}
+/* إضافة علامة الصح داخل المربع المحدد */
+.custom-checkbox.checked-box::after {
+    content: '\f00c'; /* رمز علامة الصح (check mark) لـ Font Awesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #000; /* لون العلامة بالأسود */
+    font-size: 12px;
+}
+
+
+/* مربع النص (Textarea) */
+.feedback-textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background-color: var(--color-background-darker);
+    color: var(--color-primary);
+    font-size: 15px;
+    resize: none;
+    box-sizing: border-box;
+    text-align: right;
+}
+.feedback-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    text-align: right;
+}
+
+/* تنسيق الزر بنص أسود (مطلوب في الصورة) */
+.black-text-button {
+    color: #000 !important; /* النص الأسود المطلوب */
+    font-weight: bold;
+}
+
+.feedback-option input[type="checkbox"] {
+    display: none;
+}
+
+
+/* تنسيق الخيار المحدد: تحديث الخلفية والحدود */
+/* عند تحديد مربع الاختيار، يتم تطبيق التنسيق على العنصر الأب <label> */
+.feedback-option input[type="checkbox"]:checked ~ .custom-checkbox {
+    border-color: var(--color-category-brown);
+    background-color: var(--color-category-brown);
+}
+
+/* عند تحديد مربع الاختيار، يتم تطبيق التنسيق على العنصر الأب <label> */
+.feedback-option input[type="checkbox"]:checked ~ .option-text {
+    /* يمكنك إضافة تأثير على النص هنا إذا أردت، مثل تغيير لونه */
+    /* color: var(--color-category-brown); */ 
+}
+
+
+/* الخلفية الداكنة حول النص للخيار المحدد (لتطابق الصورة) */
+.feedback-option input[type="checkbox"]:checked {
+    /* يجب أن يكون هذا التنسيق على الـ <label> مباشرة، لذا نستخدم فئة مساعدة */
+}
+
+/* سنعيد استخدام فئة .selected لتطبيق الخلفية الداكنة على الخيار المحدد */
+.feedback-option:has(input[type="checkbox"]:checked) {
+    background-color: rgba(255, 255, 255, 0.05); /* خلفية داكنة خفيفة */
+    border: 1px solid var(--color-category-brown); /* حدود ذهبية/بنية للخيار المحدد */
+}
+
+
+/* إضافة علامة الصح داخل المربع المحدد */
+.feedback-option input[type="checkbox"]:checked ~ .custom-checkbox::after {
+    content: '\f00c'; /* رمز علامة الصح (check mark) لـ Font Awesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: #000; /* لون العلامة بالأسود */
+    font-size: 12px;
+}
+
+/* ---------------------------------------------------- */
+/* 33. تنسيق الزر السفلي العائم (Floating Button) */
+/* ---------------------------------------------------- */
+
+/* الزر العائم هو الزر الموجود في أسفل صفحات مثل الدفع (تأكيد طريقة الدفع) */
+.floating-button {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px); /* 100% - padding 20px on each side */
+    padding: 16px 20px;
+    border: none;
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: var(--color-category-brown); /* نفس لون الزر البني */
+    /* لون النص أسود كما في زر الإرسال في الصورة الجديدة */
+    color: #000; 
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); 
+    z-index: 1000;
+}
+
+/* فئة خاصة لزر الإرسال، قد نحتاجها لاحقاً لضبط الهوامش */
+.feedback-submit-button {
+    position: static; /* لإعادته إلى مكانه الطبيعي في الفورم */
+    transform: none;
+    width: 100%;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+/* ---------------------------------------------------- */
+/* 34. تنسيقات خاصة لصفحة عرض المنتجات (مثل صفحة جديدنا) */
+/* ---------------------------------------------------- */
+
+.new-arrivals-products-page {
+    padding: 0 15px; /* حشو جانبي للمحتوى */
+}
+
+/* === خلفيات صور المنتجات الجديدة === */
+
+.card-image.bag-pink {
+    background-image: url('placeholder-bag-pink.jpg'); /* صورة الحقيبة الوردية */
+    background-color: #DDAA99; /* لون خلفي تقريبي */
+}
+
+.card-image.shirt-black {
+    background-image: none; /* منتج أسود سادة */
+    background-color: var(--color-header-footer);
+}
+
+.card-image.sunglass-black {
+    background-image: none; /* منتج أسود سادة */
+    background-color: var(--color-header-footer);
+}
+
+.card-image.kids-shoes {
+    background-image: url('placeholder-kids-shoes.jpg'); /* صورة حذاء الطفل الأزرق */
+    background-color: #F0F0F0; /* لون خلفي فاتح */
+}
+
+/* ---------------------------------------------------- */
+/* 35. تنسيقات خاصة لصفحة الأكثر مبيعاً (Bestsellers Page) */
+/* ---------------------------------------------------- */
+
+.bestsellers-products-page {
+    padding: 0 15px; /* حشو جانبي للمحتوى */
+}
+
+/* === خلفيات صور المنتجات الجديدة === */
+
+.card-image.shoe-multicolor {
+    background-image: url('placeholder-shoe-multicolor.jpg'); /* صورة الحذاء الملون */
+    background-color: #F0F0F0; /* لون خلفي فاتح */
+}
+
+.card-image.dress-black,
+.card-image.product-men-black {
+    background-image: none; /* منتج أسود سادة */
+    background-color: var(--color-header-footer);
+}
+
+.card-image.bag-brown {
+    background-image: url('placeholder-bag-brown.jpg'); /* صورة الحقيبة الوردية/الجلدية */
+    background-color: #DDAA99; /* لون خلفي تقريبي */
+}
+
+
+/* ---------------------------------------------------- */
+/* 36. صفحة تفاصيل المنتج (Product Detail Page) */
+/* ---------------------------------------------------- */
+
+.product-page-main {
+    padding-bottom: 80px; /* لترك مسافة لزر Add to Cart الثابت */
+}
+
+/* منطقة الصورة */
+.product-main-image {
+    width: 100%;
+    height: 350px;
+    background-image: url('placeholder-pink-pants.jpg'); /* صورة البنطال */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    /* إضافة تظليل سفلي بسيط لتمييز الانتقال للمحتوى */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.product-core-details {
+    padding: 15px;
+    text-align: right;
+}
+
+.product-detail-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0 0 5px 0;
+}
+
+.product-detail-price {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+/* === تعديل ترتيب التقييمات والطلبات والمحاذاة === */
+.rating-orders-summary {
+    font-size: 14px;
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* المحاذاة لليمين */
+    direction: rtl; /* اتجاه عربي */
+    gap: 5px; /* تباعد بسيط بين العناصر */
+}
+
+/* تنسيق أيقونة النجمة (لتكون ذهبية لامعة) */
+.rating-icon {
+    color: #FFD700; /* لون ذهبي */
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.7); /* توهج ذهبي خفيف */
+    margin-right: 0; 
+    margin-left: 5px; /* مسافة قبل القيمة */
+    font-size: 18px; 
+}
+
+/* القيمة (4.5) */
+.rating-value {
+    margin-right: 5px; /* مسافة قبل (reviews) */
+}
+
+/* عدد المراجعات والخط الفاصل العمودي */
+.detail-separator {
+    /* الخط الفاصل العمودي (يتم محاكاته عبر border-right) */
+    border-right: 1px solid var(--color-secondary); 
+    padding-right: 10px; /* مسافة النص عن الخط الفاصل */
+    padding-left: 10px; /* مسافة الخط الفاصل عن مجموعة الطلبات */
+    margin-right: 0;
+    line-height: 1; /* لتحديد طول الخط الفاصل */
+}
+
+/* أيقونة السلة (Orders) */
+.detail-icon {
+    color: var(--color-secondary);
+    margin-right: 5px; 
+    margin-left: 5px; /* مسافة قبل عدد الطلبات */
+}
+
+/* (يجب إضافة فئة .detail-orders-count في HTML إذا أردت فصل النص عن الأيقونة) */
+
+.detail-divider {
+    border: none;
+    border-top: 1px solid var(--color-divider-line);
+    margin: 15px 0;
+}
+
+/* منطقة الوصف والتفاعل */
+.product-interaction-area {
+    padding: 0 15px;
+    text-align: right;
+}
+
+.section-sub-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0 10px 0;
+    color: var(--color-secondary);
+    text-align: left; /* Size, Description headings are left-aligned */
+}
+
+.product-description-text {
+    font-size: 15px;
+    color: var(--color-primary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* محدد المقاسات (Size Selector) */
+.size-selector {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    direction: ltr; /* المقاسات بالإنجليزية */
+}
+
+.size-btn {
+    padding: 8px 12px;
+    background-color: var(--color-background-dark);
+    border: 1px solid var(--color-secondary);
+    border-radius: 8px;
+    color: var(--color-primary);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.size-btn.active {
+    background-color: var(--color-category-brown);
+    border-color: var(--color-category-brown);
+    color: var(--color-background-dark);
+    font-weight: bold;
+}
+
+/* محدد الكمية (Quantity Selector) */
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start; /* الأزرار على اليمين في الصورة */
+    direction: ltr; /* لترتيب العناصر بشكل صحيح */
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    background-color: var(--color-header-footer);
+    border: none;
+    border-radius: 50%;
+    color: var(--color-primary);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.qty-display {
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+/* منطقة المراجعات */
+.ratings-reviews-area {
+    padding: 0 15px;
+}
+
+.review-summary {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* محاذاة لليسار */
+    gap: 10px;
+    margin-bottom: 20px;
+    direction: ltr;
+}
+
+.review-summary .summary-score {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.stars-container i {
+    color: #FFD700; /* لون النجوم الذهبي */
+    text-shadow: 0 0 3px rgba(255, 215, 0, 0.5); /* توهج ذهبي خفيف */
+    font-size: 18px;
+}
+
+.stars-container.small i {
+    font-size: 14px;
+    text-shadow: 0 0 2px rgba(255, 215, 0, 0.4); /* توهج أصغر للنجوم الصغيرة */
+}
+
+.individual-review {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-divider-line);
+}
+
+.reviewer-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-left: 10px;
+}
+
+.review-header {
+    flex-grow: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+}
+
+.reviewer-name {
+    font-weight: bold;
+    margin: 0;
+}
+
+.review-date {
+    font-size: 12px;
+    color: var(--color-secondary);
+}
+
+.review-text {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    text-align: right;
+}
+
+.review-product-image {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.review-actions-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.review-action-btn {
+    padding: 12px 10px;
+    border-radius: 50px;
+    font-weight: bold;
+    flex-grow: 1;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.outline-btn {
+    background-color: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filled-btn {
+    background-color: var(--color-category-brown);
+    border: none;
+    color: var(--color-background-dark);
+}
+
+/* منطقة المنتجات المشابهة */
+.similar-products-area {
+    padding: 0 15px;
+    margin-top: 20px;
+}
+
+.similar-products-list {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    padding-bottom: 10px;
+}
+
+.similar-product-card {
+    flex-shrink: 0;
+    width: 120px;
+    background-color: var(--color-header-footer);
+    border-radius: 8px;
+    overflow: hidden;
+    padding-bottom: 8px;
+    text-align: right;
+}
+
+.sim-card-image {
+    height: 120px;
+    background-color: var(--color-card-bg);
+    background-image: url('placeholder-pink-pants-small.jpg'); /* مثال */
+    background-size: cover;
+    background-position: center;
+}
+
+.sim-product-name, .sim-product-price {
+    font-size: 13px;
+    margin: 5px 8px 0;
+    font-weight: bold;
+}
+
+/* زر Add to Cart الثابت */
+.add-to-cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background-color: var(--color-background-dark);
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-category-brown);
+    color: var(--color-background-dark);
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-to-cart-btn i {
+    margin-right: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* 37. صفحة إضافة المراجعة (Add Review) */
+/* ---------------------------------------------------- */
+
+.review-form-container {
+    padding: 0 15px 40px 15px;
+}
+
+.review-page-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.review-prompt {
+    font-size: 16px;
+    color: var(--color-primary);
+    text-align: left;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* نجوم التقييم التفاعلية */
+.rating-input-stars {
+    display: flex;
+    justify-content: flex-start; /* محاذاة لليسار */
+    width: 100%;
+    font-size: 36px;
+    margin-bottom: 30px;
+    cursor: pointer;
+    direction: ltr; /* لضمان ظهور النجوم من اليسار لليمين */
+}
+
+.rating-star {
+    color: var(--color-secondary); /* لون النجمة غير المحددة (رمادي فاتح) */
+    transition: color 0.2s;
+    padding-right: 10px;
+}
+
+.rating-star.active-star {
+    color: #FFD700; /* لون النجمة المحددة (ذهبي) */
+    text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+}
+
+/* مربع كتابة المراجعة */
+.review-textarea {
+    width: 100%;
+    height: 150px;
+    padding: 15px;
+    border: 1px solid var(--color-secondary);
+    border-radius: 8px;
+    background-color: var(--color-background-dark);
+    color: var(--color-primary);
+    font-size: 16px;
+    resize: none;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+.review-textarea::placeholder {
+    color: var(--color-secondary);
+}
+
+/* زر إضافة الصور */
+.add-photos-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-background-dark);
+    border: 1px solid var(--color-secondary);
+    border-radius: 50px;
+    color: var(--color-primary);
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-photos-btn i {
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+/* زر إرسال المراجعة */
+.submit-review-btn {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--color-category-brown);
+    color: var(--color-background-dark); /* نص أسود */
+    border: none;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* ---------------------------------------------------- */
+/* 37. صفحة جميع المراجعات (All Reviews Page) */
+/* ---------------------------------------------------- */
+
+/* تخصيص العنوان لدمج الإنجليزية والعربية */
+.fav-top-nav .title-en-ar {
+    font-size: 16px;
+    font-weight: bold;
+    /* لتوسيط النص بشكل جيد */
+    flex-grow: 1; 
+    text-align: center;
+    /* جعل النص يظهر من اليسار لليمين للعناوين المختلطة */
+    direction: ltr; 
+}
+
+.reviews-list-container {
+    padding: 0 15px;
+}
+
+/* تنسيق العناصر الفردية للمراجعة في هذه الصفحة */
+.all-reviews-item {
+    /* تعديل الهامش الداخلي (padding) ليتناسب مع محتوى الصفحة الكاملة */
+    padding: 15px 0; 
+}

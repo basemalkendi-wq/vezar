@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة المفضلة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* يمكن وضع تنسيقات خاصة هنا أو دمجها في style.css */
+        /* التنسيق للوحة المفضلة الفارغة */
+        .empty-favorites {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--color-secondary);
+            margin-top: 100px;
+        }
+
+        .empty-favorites i {
+            font-size: 80px;
+            color: var(--color-header-footer);
+            margin-bottom: 20px;
+        }
+
+        .empty-favorites h3 {
+            font-size: 20px;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+        }
+
+        .empty-favorites p {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        /* تنسيق شريط التنقل العلوي لصفحة المفضلة */
+        .fav-top-nav {
+            background-color: var(--color-background-dark);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+        
+        .fav-top-nav .title {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .fav-top-nav .back-arrow {
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i> </div>
+        <div class="title">قائمة المفضّلات</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 80px;">
+        
+        <section class="empty-favorites">
+            <i class="far fa-heart"></i>
+            <h3>لم تقم بإضافة أي منتجات بعد!</h3>
+            <p>جميع المنتجات التي تضغط على زر القلب بجانبها ستظهر هنا.</p>
+        </section>
+        
+        </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>حسابي</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>السلة</span>
+        </div>
+<div class="nav-item" onclick="window.location.href='seasonal.html'">
+                <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+<div class="nav-item" onclick="window.location.href='categories.html'">
+                <i class="fas fa-th-large"></i>
+            <span>الأصناف</span>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </div>
+    </footer>
+
+</body>
+</html>

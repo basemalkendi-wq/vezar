@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المظهر</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">المظهر</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+        
+        <section class="appearance-options-list">
+            
+            <div class="theme-option-item" onclick="selectTheme(this)">
+                <i class="fas fa-check checkmark"></i>
+                <span class="theme-name">فاتح</span>
+                <i class="fas fa-sun status-icon"></i>
+            </div>
+
+            <div class="theme-option-item" onclick="selectTheme(this)">
+                <i class="fas fa-check checkmark"></i>
+                <span class="theme-name">داكن</span>
+                <i class="fas fa-moon status-icon"></i>
+            </div>
+            
+            <div class="theme-option-item active-theme-card" onclick="selectTheme(this)">
+                <i class="fas fa-check checkmark active"></i> 
+                <span class="theme-name">وضع النظام</span>
+                <i class="fas fa-laptop status-icon"></i> 
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        </footer>
+
+    <script>
+        // دالة لتحديد المظهر
+        function selectTheme(clickedItem) {
+            // 1. إزالة البطاقة النشطة من جميع العناصر
+            document.querySelectorAll('.active-theme-card').forEach(card => {
+                card.classList.remove('active-theme-card');
+            });
+            // 2. إزالة علامة الصح النشطة من جميع العلامات
+            document.querySelectorAll('.checkmark').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            
+            // 3. إضافة البطاقة النشطة للعنصر الذي تم النقر عليه
+            clickedItem.classList.add('active-theme-card');
+            // 4. إضافة علامة الصح النشطة للعنصر الذي تم النقر عليه
+            clickedItem.querySelector('.checkmark').classList.add('active');
+        }
+    </script>
+</body>
+</html>

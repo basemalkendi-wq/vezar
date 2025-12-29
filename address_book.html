@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دفتر العناوين</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">دفتر العناوين</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content"> 
+        
+        <section class="address-list">
+            
+            <div class="address-card" onclick="selectAddress(this)" 
+                 data-id="1" 
+                 data-name="المنزل" 
+                 data-details="شارع الخمسين، حي حدة، صنعاء" 
+                 data-phone="777123456">
+                
+                <div class="radio-button-container">
+                    <div class="radio-button active"></div>
+                </div>
+
+                <div class="address-details">
+                    <h3 class="address-label">المنزل</h3>
+                    <p>شارع الخمسين، حي حدة</p>
+                    <p>صنعاء</p>
+                    <p>777123456</p>
+                </div>
+                
+                <div class="address-icons-actions">
+                    <i class="fas fa-edit edit-icon" onclick="openEditModal(1, event)"></i>
+                    <i class="fas fa-trash-alt delete-icon" onclick="openDeleteModal(1, event)"></i>
+                </div>
+            </div>
+
+            <div class="address-card" onclick="selectAddress(this)"
+                 data-id="2" 
+                 data-name="العمل" 
+                 data-details="شارع الزبيري، التحرير، صنعاء" 
+                 data-phone="777654321">
+                
+                <div class="radio-button-container">
+                    <div class="radio-button"></div>
+                </div>
+
+                <div class="address-details">
+                    <h3 class="address-label">العمل</h3>
+                    <p>شارع الزبيري، التحرير</p>
+                    <p>صنعاء</p>
+                    <p>777654321</p>
+                </div>
+                
+                <div class="address-icons-actions">
+                    <i class="fas fa-edit edit-icon" onclick="openEditModal(2, event)"></i>
+                    <i class="fas fa-trash-alt delete-icon" onclick="openDeleteModal(2, event)"></i>
+                </div>
+            </div>
+            
+        </section>
+
+    </main>
+
+    <div class="address-bottom-toolbar">
+        <button class="confirm-btn">
+            <i class="fas fa-check"></i> تأكيد الموقع
+        </button>
+        <button class="add-btn" onclick="openAddressModal()">
+            <i class="fas fa-plus"></i> إضافة
+        </button>
+    </div>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+
+    <div id="add-address-modal" class="add-address-modal" onclick="closeAddressModal(event)">
+        <div class="modal-content-address" onclick="event.stopPropagation()">
+            <h2 class="modal-address-title">إضافة عنوان جديد</h2>
+            <form class="address-form-modal">
+                <label class="modal-input-label" for="address-name">الاسم (مثل المنزل أو العمل)</label>
+                <input type="text" id="address-name" class="modal-address-input">
+                <label class="modal-input-label" for="address-details">تفاصيل العنوان (الشارع، المدينة)</label>
+                <input type="text" id="address-details" class="modal-address-input">
+                <label class="modal-input-label" for="phone-number">رقم الهاتف</label>
+                <input type="tel" id="phone-number" class="modal-address-input">
+                <button type="submit" class="auth-btn add-address-btn">
+                    إضافة العنوان
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="edit-address-modal" class="add-address-modal" onclick="closeEditModal(event)">
+        <div class="modal-content-address" onclick="event.stopPropagation()">
+            
+            <h2 class="modal-address-title">تعديل العنوان</h2>
+
+            <form class="address-form-modal">
+                
+                <label class="modal-input-label" for="edit-address-name">الاسم (مثل المنزل أو العمل)</label>
+                <input type="text" id="edit-address-name" class="modal-address-input">
+                
+                <label class="modal-input-label" for="edit-address-details">تفاصيل العنوان (الشارع، المدينة)</label>
+                <input type="text" id="edit-address-details" class="modal-address-input">
+
+                <label class="modal-input-label" for="edit-phone-number">رقم الهاتف</label>
+                <input type="tel" id="edit-phone-number" class="modal-address-input">
+                
+                <button type="submit" class="auth-btn add-address-btn save-edit-btn">
+                    حفظ التعديلات
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div id="delete-confirm-modal" class="delete-confirm-modal" onclick="closeDeleteModal()">
+        <div class="modal-content-confirm" onclick="event.stopPropagation()">
+            
+            <h2 class="modal-confirm-title">تأكيد الحذف</h2>
+            
+            <p class="modal-confirm-message">هل أنت متأكد من رغبتك في حذف هذا العنوان؟</p>
+
+            <div class="confirm-actions">
+                <button class="auth-btn delete-action-btn">حذف</button>
+                <button class="auth-btn cancel-action-btn" onclick="closeDeleteModal()">إلغاء</button>
+            </div>
+            
+            <input type="hidden" id="address-to-delete-id">
+        </div>
+    </div>
+    
+    <script>
+        // دالة تحديد العنوان النشط
+        function selectAddress(clickedCard) {
+            document.querySelectorAll('.address-card').forEach(card => {
+                card.querySelector('.radio-button').classList.remove('active');
+            });
+            clickedCard.querySelector('.radio-button').classList.add('active');
+        }
+
+        // دالة فتح Modal الإضافة
+        function openAddressModal() {
+            document.getElementById('add-address-modal').style.display = 'flex';
+        }
+
+        // دالة إغلاق Modal الإضافة
+        function closeAddressModal(event) {
+            const modal = document.getElementById('add-address-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // دالة فتح Modal التعديل (لتفعيل زر القلم)
+        function openEditModal(addressId, event) {
+            // منع النقر من الانتشار إلى البطاقة الأب
+            event.stopPropagation(); 
+            
+            const card = document.querySelector(`.address-card[data-id="${addressId}"]`);
+            const modal = document.getElementById('edit-address-modal');
+
+            if (card && modal) {
+                // 1. استخراج البيانات من الـ data-attributes للبطاقة
+                const name = card.getAttribute('data-name');
+                const details = card.getAttribute('data-details');
+                const phone = card.getAttribute('data-phone');
+
+                // 2. ملء حقول الـ Modal
+                document.getElementById('edit-address-name').value = name;
+                document.getElementById('edit-address-details').value = details;
+                document.getElementById('edit-phone-number').value = phone;
+
+                // 3. عرض الـ Modal
+                modal.style.display = 'flex';
+            }
+        }
+        
+        // دالة إغلاق Modal التعديل
+        function closeEditModal(event) {
+            const modal = document.getElementById('edit-address-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // دالة فتح Modal الحذف (لتفعيل زر السلة)
+        function openDeleteModal(addressId, event) {
+            event.stopPropagation();
+            const modal = document.getElementById('delete-confirm-modal');
+            document.getElementById('address-to-delete-id').value = addressId;
+            modal.style.display = 'flex';
+        }
+
+        // دالة إغلاق Modal الحذف
+        function closeDeleteModal() {
+            document.getElementById('delete-confirm-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

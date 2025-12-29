@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اللغة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">اللغة</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+        
+        <section class="language-options-list">
+            
+            <div class="language-option-item" onclick="selectLanguage(this)">
+                <span class="language-name">تلقائي (لغة النظام)</span>
+                <i class="fas fa-check checkmark active"></i>
+            </div>
+
+            <div class="language-option-item" onclick="selectLanguage(this)">
+                <span class="language-name">العربية</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+            
+            <div class="language-option-item" onclick="selectLanguage(this)">
+                <span class="language-name">العربية (اليمن)</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+
+            <div class="language-option-item" onclick="selectLanguage(this)">
+                <span class="language-name">English</span>
+                <i class="fas fa-check checkmark"></i>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        </footer>
+
+    <script>
+        // دالة لتحديد اللغة (للتفاعل)
+        function selectLanguage(clickedItem) {
+            // 1. إزالة حالة النشاط من كل العلامات
+            document.querySelectorAll('.checkmark').forEach(icon => {
+                icon.classList.remove('active');
+            });
+            
+            // 2. إضافة حالة النشاط للعلامة في العنصر الذي تم النقر عليه
+            clickedItem.querySelector('.checkmark').classList.add('active');
+            
+            // *في تطبيق حقيقي*: هنا يتم حفظ اختيار اللغة
+        }
+    </script>
+</body>
+</html>

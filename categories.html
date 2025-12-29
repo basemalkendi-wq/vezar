@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Categories</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">All Categories</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 80px;">
+        
+        <section class="all-categories-grid">
+            
+            <div class="category-card" data-bg="placeholder-all.jpg">
+                <p>All</p>
+            </div>
+            <div class="category-card" data-bg="placeholder-men.jpg">
+                <p>Men</p>
+            </div>
+
+            <div class="category-card" data-bg="placeholder-women.jpg">
+                <p>Women</p>
+            </div>
+            <div class="category-card" data-bg="placeholder-electronics.jpg">
+                <p>Electronics</p>
+            </div>
+
+            <div class="category-card" data-bg="placeholder-shoes-red.jpg">
+                <p>Shoes</p>
+            </div>
+            <div class="category-card" data-bg="placeholder-home.jpg">
+                <p>Home</p>
+            </div>
+
+            <div class="category-card empty-card">
+                <p>Lingerie & Sleep</p>
+            </div>
+            <div class="category-card empty-card">
+                <p>Kids</p>
+            </div>
+
+            <div class="category-card empty-card">
+                <p>Jewelry & Accs</p>
+            </div>
+            <div class="category-card" data-bg="placeholder-office.jpg">
+                <p>Office & School Supplies</p>
+            </div>
+            
+            <div class="category-card empty-card">
+                <p>Sports & Outdoors</p>
+            </div>
+            <div class="category-card empty-card">
+                <p>Curve (Plus Size Fashion)</p>
+            </div>
+            
+            <div class="category-card empty-card">
+                <p>Beauty & Health</p>
+            </div>
+            <div class="category-card" data-bg="placeholder-bags.jpg">
+                <p>Bags & Luggage</p>
+            </div>
+
+            <div class="category-card empty-card">
+                <p>Toys</p>
+            </div>
+            <div class="category-card empty-card">
+                <p>Appliances</p>
+            </div>
+
+            <div class="category-card" data-bg="placeholder-pets.jpg">
+                <p>Pet Supplies</p>
+            </div>
+            <div class="category-card empty-card">
+                <p>Category Seasonal</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item active" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+    
+    <script>
+        // دالة بسيطة لتعيين الخلفيات من data-attribute
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach(card => {
+                const bgUrl = card.getAttribute('data-bg');
+                if (bgUrl) {
+                    card.style.backgroundImage = `url('${bgUrl}')`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

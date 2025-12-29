@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقديم الملاحظات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">تقديم الملاحظات</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+    
+    <form class="feedback-form">
+        
+        <p class="feedback-question">ما هي مجالات التحسين المقترحة؟</p>
+
+        <div class="feedback-options-group">
+            
+            <label class="feedback-option">
+                <p class="option-text">تشكيلة منتجات أفضل</p>
+                <input type="checkbox" name="improvement_area" value="better_products">
+                <span class="custom-checkbox"></span>
+            </label>
+
+            <label class="feedback-option"> 
+                <p class="option-text">تحسين تجربة المستخدم</p>
+                <input type="checkbox" name="improvement_area" value="improve_ux">
+                <span class="custom-checkbox"></span>
+            </label>
+
+            <label class="feedback-option">
+                <p class="option-text">عروض وخصومات أكثر</p>
+                <input type="checkbox" name="improvement_area" value="more_discounts">
+                <span class="custom-checkbox"></span>
+            </label>
+
+            <label class="feedback-option">
+                <p class="option-text">سرعة التطبيق</p>
+                <input type="checkbox" name="improvement_area" value="app_speed">
+                <span class="custom-checkbox"></span>
+            </label>
+
+        </div>
+
+        <textarea class="feedback-textarea" placeholder="صف اقتراحك بالتفصيل..."></textarea>
+
+        <button type="submit" class="floating-button feedback-submit-button">
+            إرسال الملاحظات
+        </button>
+
+    </form>
+
+    <footer class="bottom-nav"> 
+        </footer>
+</main>
+
+    
+</body>
+</html>

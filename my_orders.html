@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلباتي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">طلباتي</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content" style="padding-top: 60px;">
+        
+        <div class="orders-tab-bar">
+            <div class="tab-item active" data-tab="current" onclick="switchTab(this, 'current')">
+                الطلبات الحالية
+            </div>
+            <div class="tab-item" data-tab="previous" onclick="switchTab(this, 'previous')">
+                الطلبات السابقة
+            </div>
+        </div>
+
+        <div class="tab-content-container">
+            
+            <section id="current" class="tab-content visible">
+                <div class="empty-orders">
+                    <i class="fas fa-box-open"></i>
+                    <h3>لا توجد طلبات حالية!</h3>
+                    <p>يمكنك تتبع حالة الطلبات التي قمت بتقديمها مؤخراً في هذا القسم.</p>
+                </div>
+            </section>
+
+            <section id="previous" class="tab-content hidden">
+                <div class="empty-orders">
+                    <i class="fas fa-history"></i>
+                    <h3>لم تقم بأي طلبات سابقة بعد.</h3>
+                    <p>جميع طلباتك المكتملة أو الملغاة ستظهر هنا.</p>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer class="bottom-nav">
+        <div class="nav-item" onclick="window.location.href='index.html'">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='categories.html'">
+            <i class="fas fa-th-large"></i>
+            <span>Categories</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='seasonal.html'">
+            <i class="fas fa-star"></i>
+            <span>Seasonal</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span>Cart</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='my_account.html'">
+            <i class="fas fa-user-circle"></i>
+            <span>My Account</span>
+        </div>
+    </footer>
+    
+    <script src="my_orders_script.js"></script>
+</body>
+</html>

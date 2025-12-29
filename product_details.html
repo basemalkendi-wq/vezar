@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حقيبة كتف نسائية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="fav-top-nav">
+        <div class="back-arrow" onclick="window.history.back();">
+            <i class="fas fa-arrow-right"></i>
+        </div>
+        <div class="title">حقيبة كتف نسائية</div>
+        <div style="width: 24px;"></div> 
+    </header>
+
+    <main class="content product-page-main">
+        
+        <section class="product-image-area">
+            <div class="product-main-image bag-pink-pants">
+            </div>
+            
+            <div class="product-core-details">
+                <h1 class="product-detail-title">حقيبة كتف نسائية</h1>
+                <p class="product-detail-price">39200.00 ريال</p>
+                
+                <div class="rating-orders-summary">
+    <i class="fas fa-star rating-icon"></i>
+    <span class="rating-value">4.5</span>
+    
+    <span class="detail-separator">(3 reviews)</span>
+    
+    <i class="fas fa-shopping-cart detail-icon"></i>
+    <span class="detail-orders-count">150 orders</span> </div>
+            </div>
+        </section>
+
+        <hr class="detail-divider">
+
+        <section class="product-interaction-area">
+            
+            <h2 class="section-sub-title">Description</h2>
+            <p class="product-description-text">
+                حقيبة أنيقة مصنوعة من الجلد الصناعي الفاخر.
+            </p>
+
+            <h2 class="section-sub-title">:Size</h2>
+            <div class="size-selector">
+                <button class="size-btn active" onclick="selectSize(this)">S</button>
+                <button class="size-btn" onclick="selectSize(this)">M</button>
+                <button class="size-btn" onclick="selectSize(this)">L</button>
+                <button class="size-btn" onclick="selectSize(this)">XL</button>
+                <button class="size-btn" onclick="selectSize(this)">XXL</button>
+            </div>
+
+            <h2 class="section-sub-title">:Qty</h2>
+            <div class="quantity-selector">
+                <button class="qty-btn minus-btn" onclick="updateQuantity(-1)">-</button>
+                <span class="qty-display" id="qty-display">1</span>
+                <button class="qty-btn plus-btn" onclick="updateQuantity(1)">+</button>
+            </div>
+        </section>
+
+        <hr class="detail-divider">
+
+        <section class="ratings-reviews-area">
+            <h2 class="section-sub-title">Ratings & Reviews</h2>
+            
+            <div class="review-summary">
+                <span class="summary-score">4.5</span>
+                <div class="stars-container">
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star full"></i>
+                    <i class="fas fa-star half"></i>
+                </div>
+                <span class="review-base">Based on 3 reviews</span>
+            </div>
+            
+            <div class="individual-review">
+                <img src="placeholder-ahmad-ali.jpg" alt="Ahmad Ali" class="reviewer-avatar">
+                <div class="review-header">
+                    <p class="reviewer-name">أحمد علي</p>
+                    <span class="review-date">2025-11-22</span>
+                    <div class="stars-container small">
+                         <i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star full"></i>
+                    </div>
+                </div>
+                <p class="review-text">!منتج رائع وجودة ممتازة. أنصح به بشدة</p>
+                <img src="placeholder-red-shoe.jpg" alt="Attached Product" class="review-product-image">
+            </div>
+
+             <div class="individual-review">
+                <img src="placeholder-fatima.jpg" alt="Fatima Abdullah" class="reviewer-avatar">
+                <div class="review-header">
+                    <p class="reviewer-name">فاطمة عبدالله</p>
+                    <span class="review-date">2025-11-19</span>
+                    <div class="stars-container small">
+                         <i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star full"></i><i class="fas fa-star empty"></i>
+                    </div>
+                </div>
+                <p class="review-text">أفضل مما توقعت. والتوصيل كان سريعًا جدًا.</p>
+            </div>
+            
+            <div class="review-actions-buttons">
+    <button class="review-action-btn outline-btn" onclick="window.location.href='all_reviews.html'">View all (3) reviews</button>
+    
+    <button class="review-action-btn filled-btn" onclick="window.location.href='add_review.html'">Add your review</button>
+</div>
+        </section>
+
+        <hr class="detail-divider">
+
+        <section class="similar-products-area">
+    <h2 class="section-sub-title">Similar Products</h2>
+    
+    <div class="similar-products-list">
+        
+        <div class="similar-product-card">
+            <div class="sim-card-image empty-crossed-out"></div>
+            <p class="sim-product-name">product_w1_name</p>
+            <p class="sim-product-price">63000.00 ريال</p>
+        </div>
+        
+        <div class="similar-product-card">
+            <div class="sim-card-image pants-pink"></div>
+            <p class="sim-product-name">product_w2_name</p>
+            <p class="sim-product-price">53200.00 ريال</p>
+        </div>
+        
+        <div class="similar-product-card">
+            <div class="sim-card-image empty-crossed-out"></div>
+            <p class="sim-product-name">product_w3_name</p>
+            <p class="sim-product-price">42000.00 ريال</p>
+        </div>
+
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-4"></div>
+            <p class="sim-product-name">Similar Product 4</p>
+            <p class="sim-product-price">30000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-5"></div>
+            <p class="sim-product-name">Similar Product 5</p>
+            <p class="sim-product-price">18500.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-6"></div>
+            <p class="sim-product-name">Similar Product 6</p>
+            <p class="sim-product-price">75000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-7"></div>
+            <p class="sim-product-name">Similar Product 7</p>
+            <p class="sim-product-price">22000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-8"></div>
+            <p class="sim-product-name">Similar Product 8</p>
+            <p class="sim-product-price">14900.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-9"></div>
+            <p class="sim-product-name">Similar Product 9</p>
+            <p class="sim-product-price">56000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-10"></div>
+            <p class="sim-product-name">Similar Product 10</p>
+            <p class="sim-product-price">28900.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-11"></div>
+            <p class="sim-product-name">Similar Product 11</p>
+            <p class="sim-product-price">39900.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-12"></div>
+            <p class="sim-product-name">Similar Product 12</p>
+            <p class="sim-product-price">12000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-13"></div>
+            <p class="sim-product-name">Similar Product 13</p>
+            <p class="sim-product-price">95000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-14"></div>
+            <p class="sim-product-name">Similar Product 14</p>
+            <p class="sim-product-price">48000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-15"></div>
+            <p class="sim-product-name">Similar Product 15</p>
+            <p class="sim-product-price">25000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-16"></div>
+            <p class="sim-product-name">Similar Product 16</p>
+            <p class="sim-product-price">79000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-17"></div>
+            <p class="sim-product-name">Similar Product 17</p>
+            <p class="sim-product-price">19900.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-18"></div>
+            <p class="sim-product-name">Similar Product 18</p>
+            <p class="sim-product-price">34000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-19"></div>
+            <p class="sim-product-name">Similar Product 19</p>
+            <p class="sim-product-price">69900.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-20"></div>
+            <p class="sim-product-name">Similar Product 20</p>
+            <p class="sim-product-price">14500.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-21"></div>
+            <p class="sim-product-name">Similar Product 21</p>
+            <p class="sim-product-price">88000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-22"></div>
+            <p class="sim-product-name">Similar Product 22</p>
+            <p class="sim-product-price">32000.00 ريال</p>
+        </div>
+        <div class="similar-product-card">
+            <div class="sim-card-image dummy-card-23"></div>
+            <p class="sim-product-name">Similar Product 23</p>
+            <p class="sim-product-price">41000.00 ريال</p>
+        </div>
+        </div>
+</section>
+        
+    </main>
+
+    <div class="add-to-cart-bar">
+        <button class="add-to-cart-btn">
+            <i class="fas fa-shopping-cart"></i> Add to Cart
+        </button>
+    </div>
+
+    <footer class="bottom-nav">
+        </footer>
+
+    <script>
+        /**
+         * دالة لتحديد المقاس (Size Selector)
+         */
+        function selectSize(clickedButton) {
+            // 1. إزالة فئة 'active' من جميع الأزرار
+            document.querySelectorAll('.size-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 2. إضافة فئة 'active' للزر الذي تم النقر عليه
+            clickedButton.classList.add('active');
+            
+            console.log("تم اختيار المقاس:", clickedButton.textContent);
+        }
+
+
+        /**
+         * دالة لتعديل الكمية (Quantity Selector)
+         */
+        function updateQuantity(delta) {
+            const qtyDisplay = document.getElementById('qty-display');
+            let currentQty = parseInt(qtyDisplay.textContent);
+            
+            // حساب الكمية الجديدة
+            let newQty = currentQty + delta;
+            
+            // التحقق من أن الكمية لا تقل عن 1
+            if (newQty < 1) {
+                newQty = 1;
+            }
+            
+            // تحديث القيمة المعروضة
+            qtyDisplay.textContent = newQty;
+            
+            console.log("الكمية الحالية:", newQty);
+        }
+        
+        // (ملاحظة: الدوال الأخرى مثل toggleFavorite يجب أن تكون في script.js المربوط)
+    </script>
+    
+    <script src="script.js"></script> 
+</body>
+</html>
